@@ -1,0 +1,128 @@
+.shell.focused {
+  grid-template-columns: minmax(0, 1fr);
+}
+.catalog .search {
+  max-width: 310px;
+}
+.catalog h1 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.group {
+  margin-top: 8px;
+  margin-bottom: 20px;
+}
+.groupTitle,
+.chatRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.groupTitle {
+  font-weight: 600;
+  color: var(--green);
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.groupTitle small {
+  margin-left: auto;
+}
+.group p {
+  padding: 16px 34px;
+}
+.chatRow {
+  width: 100%;
+  justify-content: start;
+  padding: 17px 12px;
+  text-align: left;
+}
+.chatRow > svg {
+  color: var(--faded);
+}
+.chatRow .summary {
+  flex: 1;
+  gap: 4px;
+}
+.chatTitle,
+.focused header .link {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.focused header .link {
+  max-width: 22%;
+  display: block;
+}
+.connectionLabel {
+  margin-left: auto;
+  flex: none;
+}
+.single {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.messages {
+  overflow-y: auto;
+  flex: 1;
+  padding: 30px 0 12px;
+}
+.readable {
+  width: min(790px, 90%);
+  margin: 0 auto;
+}
+.messages section {
+  margin-bottom: 34px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: 15px;
+  line-height: 1.85;
+}
+.outgoing {
+  width: fit-content;
+  max-width: 85%;
+  margin: 0 0 22px auto;
+  padding: 10px 16px;
+  border-radius: 16px 16px 3px 16px;
+  background: #edf3f0;
+}
+.speaker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--green);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.composer {
+  border: 1px solid #cedbd5;
+  border-radius: 15px;
+  padding: 14px;
+  margin-bottom: 24px;
+  box-shadow: 0 3px 14px #1a39210a;
+}
+.composer:focus-within {
+  border-color: var(--green);
+}
+.composer textarea {
+  border: none;
+  outline: none;
+  padding: 4px;
+  margin: 0;
+  min-height: 66px;
+  font: inherit;
+  max-height: 23vh;
+  resize: none;
+}
+.composer .primary {
+  border-radius: 50%;
+  padding: 9px;
+}
+.composer .spread {
+  padding-left: 4px;
+}

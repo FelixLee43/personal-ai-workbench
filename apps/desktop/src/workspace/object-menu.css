@@ -1,0 +1,81 @@
+.aw-object-menu {
+  position: fixed;
+  z-index: 999;
+  box-sizing: border-box;
+  width: min(252px, 100vw - 12px);
+  max-height: calc(100vh - 12px);
+  padding: 5px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  color: var(--aw-ink, #1c3342);
+  background: var(--aw-panel, white);
+  border: 1px solid var(--aw-line, #d0ddde);
+  border-radius: 10px;
+  box-shadow: 0 8px 26px var(--aw-shadow, #142b4226);
+  font:
+    13px/1.45 "Segoe UI",
+    "Microsoft YaHei UI",
+    sans-serif;
+  user-select: none;
+}
+.aw-object-menu strong {
+  display: block;
+  padding: 5px 8px;
+  color: var(--aw-muted);
+  font-weight: 600;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.aw-object-menu hr {
+  margin: 4px 6px;
+  border: none;
+  border-top: 1px solid var(--aw-line, #d0ddde);
+}
+.aw-object-menu button,
+.aw-object-rank {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  border: none;
+  border-radius: 5px;
+  padding: 6px 8px;
+  overflow-wrap: anywhere;
+}
+.aw-object-menu button {
+  justify-content: flex-start;
+  cursor: pointer;
+}
+.aw-object-menu svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--aw-muted);
+}
+.aw-object-rank {
+  white-space: nowrap;
+  padding-block: 3px;
+}
+.aw-object-rank button {
+  flex: 1;
+  width: auto;
+  justify-content: center;
+  padding: 4px 1px;
+  font-size: 12px;
+}
+.aw-object-menu button[aria-checked="true"] {
+  background: var(--aw-tint, #daf1ec);
+  color: var(--aw-accent, #10695f);
+  font-weight: 600;
+}
+.aw-object-menu button:is(:hover, :focus-visible) {
+  background: var(--aw-hover, #dee9ef);
+  outline-offset: -2px;
+}

@@ -1,0 +1,65 @@
+.aw-quick {
+  margin: 12vh auto auto;
+  width: min(530px, 86vw);
+  padding: 0;
+  border: 1px solid var(--aw-line);
+  border-radius: 9px;
+  color: var(--aw-ink);
+  background: var(--aw-panel);
+  box-shadow: 0 18px 45px #010e1e44;
+}
+.aw-quick::backdrop {
+  background: #06142455;
+}
+.aw-quick-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+}
+.aw-quick-line input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+.aw-quick button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+.aw-quick-list {
+  overflow: auto;
+  max-height: 49vh;
+  border-top: 1px solid var(--aw-line);
+  padding: 5px;
+}
+.aw-quick-list button {
+  width: 100%;
+  padding: 9px 12px;
+  text-align: left;
+  border-radius: 4px;
+}
+.aw-quick-list button[aria-selected="true"] {
+  background: var(--aw-hover);
+}
+.aw-quick-list small {
+  min-width: 60px;
+  flex: none;
+  color: var(--aw-muted);
+}
+.aw-quick-hint {
+  font-size: 12px;
+  padding: 9px 16px;
+  border-top: 1px solid var(--aw-line);
+  color: var(--aw-body);
+}

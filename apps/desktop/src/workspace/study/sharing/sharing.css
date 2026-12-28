@@ -1,0 +1,94 @@
+.aw-tools .sharing-switch {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  color: var(--aw-muted);
+  overflow-wrap: anywhere;
+  grid-column: 1 / -1;
+}
+.aw-shell .aw-tools .sharing-switch [role="switch"] {
+  color: var(--aw-body);
+  font-weight: 600;
+}
+.sharing-switch button span {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 10px;
+  width: 23px;
+  padding: 2px;
+  background: var(--aw-muted);
+}
+.sharing-switch button span::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--aw-panel);
+}
+.sharing-switch button[aria-checked="true"] span {
+  justify-content: flex-end;
+  background: var(--aw-accent);
+}
+.sharing-notes article {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--aw-line);
+  white-space: pre-wrap;
+}
+.sharing-notes blockquote {
+  border-left: 2px solid var(--aw-accent);
+  margin: 6px 0;
+  padding-inline: 8px;
+  white-space: pre-wrap;
+  color: var(--aw-muted);
+  max-height: 7em;
+  overflow: auto;
+}
+.sharing-notes textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--aw-control);
+  border-radius: 6px;
+  color: var(--aw-ink);
+  background: var(--aw-input);
+  font: inherit;
+  resize: vertical;
+}
+.sharing-notes button {
+  padding: 4px 6px;
+  color: var(--aw-accent);
+  border-radius: 5px;
+}
+.sharing-notes button:hover:enabled {
+  background: var(--aw-hover);
+}
+.abc-session .sharing-lookup {
+  color: var(--aw-muted);
+  font-size: 12px;
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--aw-line);
+}
+.sharing-lookup summary {
+  cursor: pointer;
+}
+.sharing-lookup summary strong {
+  margin-left: 8px;
+}
+.aw-shell .sharing-lookup p {
+  margin: 4px 0;
+  color: var(--aw-muted);
+}
+.abc-session .sharing-lookup button {
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border-radius: 5px;
+}
+.abc-session .sharing-lookup button[aria-pressed="true"] {
+  background: var(--aw-tint);
+  font-weight: 600;
+}
+.abc-session .sharing-lookup pre {
+  color: var(--aw-body);
+}

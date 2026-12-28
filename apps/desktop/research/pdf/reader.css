@@ -1,0 +1,521 @@
+.pr-reader {
+  container: pdf / inline-size;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--aw-panel);
+  color: var(--aw-body);
+  font:
+    13px/1.55 "Segoe UI",
+    "Microsoft YaHei UI",
+    sans-serif;
+}
+.pr-reader svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.65;
+  flex: none;
+}
+.pr-reader .pr-loading,
+.pr-reader .pr-notice {
+  padding: 8px 12px;
+  overflow-wrap: anywhere;
+}
+.pr-reader .pr-notice {
+  display: flex;
+  justify-content: space-between;
+  background: var(--aw-tint);
+  color: var(--aw-error);
+  user-select: text;
+}
+.pr-reader .pr-bar,
+.pr-reader .pr-paging,
+.pr-reader .pr-options,
+.pr-reader .pr-zoom,
+.pr-reader .pr-paging form,
+.pr-reader header,
+.pr-reader footer,
+.pr-note-tools,
+.pr-reader .pr-palette {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.pr-reader .pr-bar {
+  flex: none;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--aw-line);
+}
+.pr-reader .pr-bar small,
+.pr-reader .pr-side small {
+  display: inline;
+  color: var(--aw-muted);
+  font-size: 12px;
+  margin: 0;
+}
+.pr-reader :is(.pr-bar, .pr-notice, .pr-side, .pr-editor, .pr-palette) button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: transparent;
+  color: var(--aw-body);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  line-height: 1.3;
+  font: inherit;
+  min-width: 26px;
+  min-height: 28px;
+  padding: 4px 6px;
+}
+.pr-reader :is(.pr-bar, .pr-notice, .pr-side, .pr-editor, .pr-palette) button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.pr-reader :is(.pr-bar, .pr-notice, .pr-side, .pr-editor, .pr-palette) button:hover:enabled {
+  background: var(--aw-hover);
+  color: var(--aw-ink);
+}
+.pr-reader :is(.pr-bar, .pr-side) button:is([aria-pressed="true"], [aria-current="page"]) {
+  color: var(--aw-accent);
+  background: var(--aw-tint);
+}
+.pr-reader .pr-bar .pr-cite {
+  flex: 1 1 93px;
+  min-width: 0;
+  cursor: grab;
+  justify-content: flex-start;
+  color: var(--aw-ink);
+}
+.pr-cite span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pr-reader .pr-zoom,
+.pr-reader .pr-paging,
+.pr-reader .pr-options {
+  gap: 1px;
+}
+.pr-reader .pr-bar input,
+.pr-reader .pr-editor textarea {
+  border: 1px solid var(--aw-line);
+  border-radius: 6px;
+  background: var(--aw-input);
+  font: inherit;
+  color: var(--aw-ink);
+  box-sizing: border-box;
+  min-width: 0;
+}
+.pr-reader .pr-paging input {
+  width: 46px;
+  text-align: center;
+  padding: 3px;
+}
+.pr-reader .pr-search input {
+  padding: 4px 7px;
+  flex: 1 1 80px;
+}
+.pr-reader .pr-body,
+.pr-reader .pr-middle {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.pr-reader .pr-sheet {
+  position: relative;
+  flex: 1;
+  overflow: auto;
+  overflow-anchor: none;
+  scroll-behavior: auto;
+  padding: 0;
+  background: var(--aw-bg);
+  min-height: 0;
+  min-width: 0;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+}
+.pr-reader .pr-columns {
+  position: relative;
+  margin: auto;
+}
+.pr-reader .pr-page {
+  position: absolute;
+  left: 0;
+  background: white;
+  color: #243348;
+  box-shadow:
+    0 1px 3px var(--aw-shadow),
+    0 3px 12px color-mix(in srgb, var(--aw-shadow) 40%, transparent);
+}
+.pr-page canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pr-page .pr-page-status {
+  position: absolute;
+  top: 5px;
+  right: 7px;
+  pointer-events: none;
+  padding: 2px 7px;
+  background: #eef4faee;
+  color: #41566b;
+  max-width: 88%;
+  font-size: 11px;
+  border-radius: 5px;
+}
+
+/* Position the spans emitted by the public PDF.js TextLayer on the same
+   viewport as the canvas. PDF pages stay light regardless of shell theme. */
+.pr-reader .pr-text {
+  color-scheme: only light;
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  overflow: clip;
+  text-align: initial;
+  letter-spacing: normal;
+  word-spacing: normal;
+  line-height: 1;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  user-select: text;
+  --scale-round-x: 1px;
+  --scale-round-y: 1px;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1/var(--min-font-size));
+}
+.pr-reader .pr-text :is(span, br) {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0 0;
+  user-select: text;
+}
+.pr-reader .pr-text span:not(.markedContent) {
+  font-size: calc(var(--text-scale-factor) * var(--font-height, 0px));
+  transform: rotate(var(--rotate, 0deg)) scaleX(var(--scale-x, 1)) scale(var(--min-font-size-inv));
+}
+.pr-reader .pr-text .markedContent {
+  display: contents;
+}
+.pr-reader .pr-text[data-main-rotation="90"] {
+  transform: rotate(90deg) translateY(-100%);
+}
+.pr-reader .pr-text[data-main-rotation="180"] {
+  transform: rotate(180deg) translate(-100%, -100%);
+}
+.pr-reader .pr-text[data-main-rotation="270"] {
+  transform: rotate(270deg) translateX(-100%);
+}
+.aw-shell[data-aw-theme] .pr-reader .pr-text ::selection,
+.pr-reader .pr-text ::selection {
+  background: rgba(59, 149, 242, 0.38);
+  color: transparent;
+}
+.pr-reader .pr-text .pr-find-match {
+  background: #ffb31b52;
+  mix-blend-mode: multiply;
+}
+.pr-reader .pr-mark,
+.pr-paper {
+  position: absolute;
+  inset: 0;
+}
+.pr-reader .pr-mark {
+  pointer-events: none;
+}
+.pr-reader .pr-mark span {
+  position: absolute;
+  opacity: 0.43;
+  background: var(--mark);
+  mix-blend-mode: multiply;
+}
+.pr-reader .pr-mark[data-area="true"] span,
+.pr-reader .pr-mark[data-focus="true"] span {
+  outline: 2px solid var(--mark);
+  opacity: 0.8;
+  background: color-mix(in srgb, var(--mark) 20%, transparent);
+}
+.pr-reader .pr-mark button {
+  pointer-events: auto;
+  position: absolute;
+  right: -8px;
+  cursor: pointer;
+  width: 12px;
+  height: 14px;
+  min-width: 0;
+  border-radius: 3px;
+  background: var(--mark);
+  padding: 0;
+  border: 1px solid #18293d55;
+  box-shadow: 0 1px 2px var(--aw-shadow);
+}
+.pr-reader .pr-mark button:hover {
+  background: var(--mark);
+  outline: 2px solid var(--aw-accent);
+}
+.pr-sheet[data-area="true"] :is(.pr-page, .pr-text, .pr-text span) {
+  cursor: crosshair;
+  user-select: none;
+  touch-action: none;
+}
+.pr-reader .pr-drawing,
+.pr-reader .pr-area-preview {
+  position: absolute;
+  background: #3299cc22;
+  outline: 2px solid #246ca0;
+  pointer-events: none;
+}
+.pr-reader .pr-area-preview {
+  cursor: grab;
+  pointer-events: auto;
+}
+
+.pr-reader .pr-side {
+  width: clamp(202px, 23%, 298px);
+  min-width: 0;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--aw-panel);
+  border-inline-end: 1px solid var(--aw-line);
+}
+.pr-reader .pr-notes {
+  border-inline-start: 1px solid var(--aw-line);
+  border-inline-end: none;
+}
+.pr-reader header {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--aw-line);
+  font-weight: 600;
+  gap: 7px;
+}
+.pr-reader header button {
+  margin-left: auto;
+}
+.pr-reader .pr-index {
+  position: relative;
+  overflow: auto;
+  padding: 6px;
+  scrollbar-width: thin;
+}
+.pr-index ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pr-reader .pr-index p {
+  color: var(--aw-muted);
+  margin: 12px 8px;
+}
+.pr-reader .pr-outline-row {
+  display: flex;
+  align-items: flex-start;
+}
+.pr-reader .pr-outline-row button:last-child {
+  text-align: left;
+  justify-content: flex-start;
+  overflow-wrap: anywhere;
+  flex: 1;
+  white-space: normal;
+}
+.pr-reader .pr-outline-row button:first-child,
+.pr-outline-row > span:empty {
+  flex: none;
+  width: 20px;
+  min-width: 0;
+  padding: 0;
+}
+.pr-reader .pr-outline-row [aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+.pr-pages {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+  gap: 4px;
+}
+.pr-reader .pr-notes article {
+  border-bottom: 1px solid var(--aw-line);
+  padding: 5px 0;
+}
+.pr-reader .pr-notes article[aria-current="true"] {
+  background: var(--aw-tint);
+  border-radius: 6px;
+}
+.pr-reader .pr-notes .pr-note-main {
+  display: block;
+  text-align: left;
+  width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.pr-note-main strong,
+.pr-note-main span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 400;
+}
+.pr-note-main span {
+  border-left: 3px solid var(--mark);
+  padding-left: 6px;
+  margin: 6px 0;
+}
+.pr-note-main strong {
+  color: var(--aw-ink);
+  white-space: pre-wrap;
+}
+.pr-reader .pr-note-tools {
+  padding: 0 4px;
+}
+.pr-reader .pr-note-tools button:first-child,
+.pr-reader .pr-palette button:first-child {
+  cursor: grab;
+}
+.pr-reader .pr-palette,
+.pr-reader .pr-editor {
+  background: var(--aw-panel);
+  box-shadow: 0 5px 24px var(--aw-shadow);
+  border: 1px solid var(--aw-line);
+  position: absolute;
+  border-radius: 13px;
+  z-index: 4;
+}
+.pr-reader .pr-palette {
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 94%;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+  padding: 5px;
+  width: max-content;
+}
+.pr-reader .pr-editor {
+  right: 12px;
+  bottom: 12px;
+  width: min(360px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  overflow: auto;
+  padding: 9px 12px;
+  box-sizing: border-box;
+}
+.pr-reader .pr-editor header {
+  padding: 0 0 5px;
+  font-weight: 500;
+}
+.pr-reader .pr-editor blockquote {
+  max-height: 85px;
+  overflow: auto;
+  border-left: 3px solid var(--aw-accent);
+  margin: 8px 0;
+  padding-left: 9px;
+  user-select: text;
+  overflow-wrap: anywhere;
+}
+.pr-reader .pr-editor textarea {
+  padding: 6px 8px;
+  min-height: 69px;
+  width: 100%;
+  resize: vertical;
+}
+.pr-reader .pr-editor footer {
+  flex-wrap: wrap;
+  margin-top: 5px;
+}
+.pr-reader .pr-editor .pr-color {
+  border-radius: 50%;
+  background: var(--dot);
+  min-width: 0;
+  min-height: 0;
+  width: 19px;
+  height: 19px;
+  padding: 1px;
+  color: #172e42;
+}
+.pr-reader .pr-editor .pr-color:hover:enabled {
+  background: var(--dot);
+  outline: 1px solid var(--aw-body);
+}
+.pr-reader .pr-editor .pr-save {
+  margin-left: auto;
+  background: var(--aw-accent);
+  color: var(--aw-accent-ink);
+  padding-inline: 10px;
+}
+.pr-reader .pr-editor .pr-danger {
+  color: var(--aw-error);
+}
+@container pdf (max-width:870px) {
+  .pr-reader .pr-bar .pr-cite {
+    flex: 1 1 calc(100% - 85px);
+  }
+  .pr-reader .pr-options {
+    margin-left: auto;
+  }
+}
+@container pdf (max-width:799px) {
+  .pr-reader .pr-side {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: min(300px, 95%);
+    z-index: 6;
+    box-shadow: 5px 0 16px var(--aw-shadow);
+  }
+  .pr-reader .pr-notes {
+    left: auto;
+    right: 0;
+    box-shadow: -5px 0 16px var(--aw-shadow);
+  }
+}
+@container pdf (max-width:420px) {
+  .pr-reader .pr-bar {
+    gap: 2px;
+    padding: 4px;
+  }
+  .pr-reader .pr-bar button {
+    padding: 3px;
+    min-width: 22px;
+  }
+  .pr-reader .pr-bar .pr-cite {
+    flex: 1 1 calc(100% - 177px);
+  }
+  .pr-reader .pr-paging {
+    order: 3;
+    flex: 1 1 auto;
+  }
+  .pr-reader .pr-zoom {
+    order: 4;
+  }
+  .pr-reader .pr-paging input {
+    width: 36px;
+  }
+  .pr-reader .pr-bar small {
+    font-size: 11px;
+  }
+  .pr-reader .pr-bar .pr-paging > small {
+    display: none;
+  }
+  .pr-reader .pr-palette span {
+    display: none;
+  }
+}

@@ -1,0 +1,199 @@
+/* Both chat surfaces share the same rounded input and compact button row. */
+.rw-team .rw-editor,
+.rw-team .cs-compose {
+  flex: none;
+  min-width: 0;
+  margin: 6px 10px 10px;
+  max-height: 62%;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 9px 10px;
+  background: var(--aw-panel);
+  border: 1px solid var(--aw-line);
+  border-radius: 20px;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--aw-shadow) 36%, transparent);
+}
+.aw-shell[data-aw-theme="night"] .rw-team :is(.rw-editor, .cs-compose) {
+  background: var(--aw-raised);
+}
+.rw-team :is(.rw-editor, .cs-compose):focus-within {
+  border-color: color-mix(in srgb, var(--aw-muted) 45%, var(--aw-line));
+}
+.rw-team :is(.rw-editor, .cs-compose) textarea {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  max-height: min(210px, 28vh);
+  padding: 3px 5px;
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: var(--aw-ink);
+  font: inherit;
+  line-height: 1.6;
+  font-size: 14px;
+  resize: none;
+  field-sizing: content;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.aw-shell[data-aw-theme] .rw-team :is(.rw-editor, .cs-compose) textarea:focus-visible {
+  outline: none;
+}
+.rw-team .rw-sendbar {
+  margin-top: 4px;
+  container: composer / inline-size;
+}
+.rw-team .rw-models {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  margin-left: auto;
+  min-width: 0;
+}
+.rw-team .rw-models button.rw-picker {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  color: var(--aw-body);
+  font-weight: 500;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  border: none;
+  border-radius: 16px;
+  background: transparent;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.rw-team .rw-models button.rw-picker:first-child {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.rw-team .rw-models .rw-picker span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rw-team .rw-models .rw-picker svg {
+  color: var(--aw-muted);
+  flex: none;
+  width: 13px;
+  height: 13px;
+}
+.rw-team .rw-models button.rw-picker:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+.rw-team .rw-models button.rw-picker:is([aria-expanded="true"], :enabled:hover) {
+  color: var(--aw-ink);
+  background: var(--aw-hover);
+}
+.rw-picker-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(246px, calc(100vw - 16px));
+  padding: 6px;
+  box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--aw-line) 72%, transparent);
+  border-radius: 16px;
+  color: var(--aw-ink);
+  background: var(--aw-panel);
+  box-shadow:
+    0 8px 30px var(--aw-shadow),
+    0 1px 4px color-mix(in srgb, var(--aw-shadow) 60%, transparent);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  user-select: none;
+  text-align: left;
+}
+.rw-picker-menu[data-kind="effort"] {
+  width: min(178px, calc(100vw - 16px));
+}
+.aw-shell[data-aw-theme="night"] .rw-picker-menu {
+  background: var(--aw-raised);
+  border-color: var(--aw-control);
+}
+.rw-picker-title {
+  color: var(--aw-muted);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 11px 5px;
+}
+.rw-picker-menu hr {
+  border: none;
+  height: 1px;
+  background: var(--aw-line);
+  margin: 5px 9px;
+}
+.rw-team .rw-models .rw-picker-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 35px;
+  padding: 8px 11px;
+  gap: 10px;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.rw-team .rw-models .rw-picker-menu .rw-picker-back {
+  justify-content: flex-start;
+  font-size: 13px;
+  color: var(--aw-muted);
+}
+.rw-picker-menu button svg {
+  flex: none;
+}
+.rw-team .rw-models .rw-picker-menu button:is(:hover, :focus-visible) {
+  outline: none;
+  background: var(--aw-hover);
+  color: var(--aw-ink);
+}
+.rw-team .rw-models .rw-picker-menu button[aria-checked="true"] {
+  font-weight: 600;
+}
+@container composer (max-width:280px) {
+  .rw-team .rw-models button.rw-picker {
+    padding-inline: 4px;
+    gap: 2px;
+    font-size: 12px;
+  }
+  .rw-team .rw-sendbar > button:last-child {
+    padding-inline: 10px;
+  }
+  .rw-team .rw-sendbar > button:first-child {
+    padding-inline: 3px;
+  }
+}
+@container composer (max-width:229px) {
+  .rw-team .rw-models button.rw-picker svg {
+    display: none;
+  }
+  .rw-team .rw-sendbar > button:last-child {
+    padding-inline: 7px;
+  }
+}
+@container composer (max-width:196px) {
+  .rw-team .rw-models {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .rw-team .rw-models button.rw-picker {
+    max-width: 100%;
+    padding-block: 2px;
+  }
+}

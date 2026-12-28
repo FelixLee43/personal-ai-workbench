@@ -1,0 +1,60 @@
+.aw-library {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(550px, 90%);
+  max-height: 78vh;
+  background: var(--aw-panel);
+  color: var(--aw-ink);
+  border: 1px solid var(--aw-line);
+  border-radius: 10px;
+  padding: 18px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.aw-library header,
+.aw-library .lib-list > div {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.aw-library .lib-list {
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 32px;
+}
+.aw-library button {
+  padding: 7px;
+  text-align: left;
+  white-space: normal;
+  color: var(--aw-accent);
+  border-radius: 4px;
+}
+.aw-library .lib-list > div button:last-child,
+.aw-library header button {
+  flex: none;
+}
+.aw-library input {
+  background: var(--aw-input);
+  border: 1px solid var(--aw-line);
+  padding: 6px;
+  color: var(--aw-ink);
+  border-radius: 5px;
+}
+.aw-library small,
+.aw-library header span {
+  color: var(--aw-muted);
+}
+.aw-library [role="alert"] {
+  color: var(--aw-error);
+}
+.aw-library button:hover {
+  background: var(--aw-tint);
+}
+.md-reader .md-version {
+  color: var(--aw-warn);
+  padding: 4px 10px;
+}

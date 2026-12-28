@@ -1,0 +1,79 @@
+.rc-regions,
+.rc-regions [data-region],
+.rs-cluster .rc-regions svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.rc-regions [data-region] {
+  color: var(--aura);
+}
+
+.rc-region-name {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  color: color-mix(in srgb, var(--aura) 76%, var(--ink));
+  text-shadow:
+    0 0 6px var(--sky),
+    0 0 3px var(--sky);
+}
+
+.aw-shell[data-aw-theme="light"] .rc-region-name {
+  color: color-mix(in srgb, var(--aura) 28%, var(--ink));
+}
+
+.rc-region-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rc-region-name::before,
+.rc-region-name::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor);
+  opacity: 0.8;
+}
+
+.rc-region-name::after {
+  transform: rotate(180deg);
+}
+
+@container (max-width: 499px) or (max-height: 359px) {
+  .rc-region-name {
+    gap: 1px;
+  }
+}
+
+/* In a very shallow split the name can yield to another star. The full
+   accessible name stays on the button, and hover or focus reveals it. */
+@container (max-height: 221px) {
+  .rs-cluster .rc-regions ~ .rc-family .rc-name {
+    line-height: 1.2;
+  }
+}
+
+.rs-cluster .rc-regions ~ .rc-family:is(:hover, :focus-within) .rc-name span {
+  width: max-content;
+  min-width: var(--width);
+  max-width: min(46cqw, 230px);
+}
+
+@container (max-width: 309px) or (max-height: 221px) {
+  .rs-cluster .rc-regions ~ .rc-family:is(:hover, :focus-within) .rc-name span {
+    background: color-mix(in srgb, var(--sky) 88%, transparent);
+    border-radius: 4px;
+  }
+}

@@ -1,0 +1,468 @@
+.rs-pane,
+.rs-pane * {
+  box-sizing: border-box;
+}
+.rs-pane,
+.rs-diagram,
+.rs-reading {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.rs-pane {
+  background: var(--aw-panel, white);
+  color: var(--aw-ink, #1c3342);
+  font:
+    14px/1.55 "Segoe UI",
+    "Microsoft YaHei UI",
+    sans-serif;
+  isolation: isolate;
+}
+/* Keep diagram and reader controls separate from the cluster's star targets. */
+:is(.rs-reading, .rs-diagram) :is(button, select) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: var(--aw-raised, #edf3f5);
+  color: var(--aw-accent, #10695f);
+  font: inherit;
+  font-size: 12px;
+  padding: 3px 7px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  white-space: normal;
+  max-width: 100%;
+  min-width: 0;
+  cursor: pointer;
+}
+:is(.rs-reading, .rs-diagram) select {
+  color: var(--aw-ink, #1c3342);
+  background: var(--aw-input, #f8fafb);
+  border-color: var(--aw-control, #bdcdd2);
+}
+:is(.rs-reading, .rs-diagram) button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+:is(.rs-reading, .rs-diagram) button:enabled:hover,
+:is(.rs-reading, .rs-diagram) select:hover {
+  background: var(--aw-hover, #dee9ef);
+  color: var(--aw-ink, #1c3342);
+}
+:is(.rs-reading, .rs-diagram) button.rs-handle {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  font-weight: 600;
+  font-size: 14px;
+  background: transparent;
+  padding: 3px;
+  text-align: left;
+}
+.rs-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.rs-reading {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  background: var(--aw-panel, white);
+  color: var(--aw-ink, #1c3342);
+}
+/* Recolor the same scrollable document, including controls and selection.
+   No changes to type metrics, spacing, or scrollbars when paper is toggled. */
+.rs-reading[data-paper="true"] {
+  color-scheme: light;
+  --aw-panel: #f5f4ed;
+  --aw-raised: #e5ebe7;
+  --aw-input: #fcfbf5;
+  --aw-line: #d3dad5;
+  --aw-control: #b7c9c3;
+  --aw-ink: #193746;
+  --aw-body: #304453;
+  --aw-muted: #4b606b;
+  --aw-accent: #116557;
+  --aw-accent-ink: #fff;
+  --aw-hover: #d3e5df;
+  --aw-tint: #d5e9df;
+  scrollbar-color: #92a19d transparent;
+}
+.rs-reader-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--aw-line, #d0ddde);
+  font-size: 13px;
+  flex: none;
+}
+.rs-reader-bar select {
+  flex: 1;
+  max-width: 24em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rs-reader-bar span {
+  color: var(--aw-muted, #50646e);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rs-reader-bar button {
+  white-space: nowrap;
+  flex: none;
+}
+.rs-reader-bar .rs-paper-toggle {
+  margin-left: auto;
+}
+.rs-paper-toggle[aria-pressed="true"] {
+  background: var(--aw-tint);
+  border-color: var(--aw-accent);
+}
+.rs-reader,
+.rs-inspector {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 12px 16px 24px;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.rs-reader {
+  flex: 1;
+  min-height: 0;
+  padding-inline: max(16px, (100% - 52em) / 2);
+}
+.rs-reader h2 {
+  font-size: 20px;
+  line-height: 1.5;
+  margin: 6px 0 3px;
+  text-wrap: balance;
+}
+.rs-reader h3 {
+  font-size: 15px;
+  margin: 18px 0 8px;
+}
+.rs-passage {
+  padding: 10px 0 12px;
+  border-bottom: 1px solid var(--aw-line, #d0ddde);
+}
+.rs-pane :is(.rs-reading, .rs-diagram) p {
+  color: var(--aw-body, #2d4656);
+  font-size: 14px;
+  line-height: var(--aw-leading, 1.82);
+}
+.rs-passage p {
+  margin: 7px 0;
+  white-space: pre-wrap;
+  user-select: text;
+  cursor: text;
+}
+.rs-selection {
+  padding: 6px;
+  background: var(--aw-tint, #daf1ec);
+  border-left: 2px solid var(--aw-accent, #10695f);
+  margin-bottom: 6px;
+}
+.rs-selection span {
+  max-width: min(12em, 100%);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rs-meta,
+.rs-links,
+.rs-progress,
+.rs-reader small {
+  font-size: 12px;
+  color: var(--aw-muted, #50646e);
+}
+:is(.rs-path, .rs-meta, .rs-links, .rs-progress) button {
+  background: transparent;
+  text-align: left;
+  padding: 2px;
+}
+.rs-progress {
+  padding-block: 4px;
+}
+.rs-progress + .rs-progress {
+  border-top: 1px solid var(--aw-line, #d0ddde);
+}
+.rs-child,
+.rs-links {
+  margin-top: 12px;
+}
+.rs-relation {
+  margin-block: 8px;
+  padding: 5px 10px;
+  border-left: 3px solid var(--aw-control, #bdcdd2);
+}
+.rs-relation strong {
+  color: var(--aw-accent, #10695f);
+  font-size: 12px;
+}
+.rs-relation button,
+.rs-child > button {
+  text-align: left;
+  font-size: 13px;
+}
+.rs-relation p {
+  margin: 4px 0;
+}
+.rs-reader-links :is(button, summary) {
+  text-align: left;
+  font-size: 13px;
+}
+.rs-reader-links .rs-row {
+  margin-block: 4px;
+}
+.rs-reader-links details {
+  margin-top: 10px;
+  border-bottom: 1px solid var(--aw-line, #d0ddde);
+  padding-bottom: 8px;
+}
+.rs-reader-links summary {
+  color: var(--aw-accent, #10695f);
+  cursor: pointer;
+}
+.rs-reader-links .rs-relation .rs-row {
+  font-size: 12px;
+  color: var(--aw-muted, #50646e);
+}
+.rs-empty {
+  padding: 14px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.rs-diagram {
+  container-type: size;
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  user-select: none;
+}
+.rs-tools {
+  border-bottom: 1px solid var(--aw-line, #d0ddde);
+  padding: 5px 7px;
+  max-height: 40%;
+  overflow: auto;
+  scrollbar-width: thin;
+  flex: none;
+}
+.rs-tools select {
+  padding: 3px 1px;
+  min-height: 25px;
+}
+.rs-zoom {
+  margin-left: auto;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.rs-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: clip;
+  touch-action: none;
+  overscroll-behavior: contain;
+  background: var(--aw-input, #f8fafb);
+  cursor: grab;
+}
+.rs-stage:active {
+  cursor: grabbing;
+}
+.rs-world,
+.rs-box,
+.rs-pane .rs-world svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+.rs-pane .rs-world svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+/* Only override SVG presentation colors. Visibility, markers, paths and
+   dash arrays come from Diagram, including the hidden-reference state. */
+.rs-edge {
+  fill: none;
+  stroke: var(--aw-tree, #64818d);
+  stroke-width: 1.6;
+}
+.rs-spine {
+  stroke: var(--aw-flow, #196e60);
+  stroke-width: 2.25;
+}
+.rs-world marker path {
+  fill: var(--aw-flow, #196e60);
+}
+.rs-reference {
+  stroke: var(--aw-reference, #9c501c);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.rs-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 12px;
+  font-size: 12px;
+  padding: 4px 9px;
+  color: var(--aw-muted, #50646e);
+  border-top: 1px solid var(--aw-line, #d0ddde);
+  overflow: auto;
+  max-height: 35%;
+  scrollbar-width: thin;
+}
+.rs-key,
+.rs-pane .rs-link-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--aw-flow, #196e60);
+  white-space: nowrap;
+}
+.rs-key::before,
+.rs-link-toggle::before {
+  content: "";
+  display: inline-block;
+  width: 19px;
+  border-top: 2px solid currentColor;
+}
+.rs-pane .rs-link-toggle {
+  /* Reserve "联系线（已隐藏）" in both states. A wrapped caption would
+     resize the stage and trigger automatic zoom in a narrow split. */
+  min-width: calc(8em + 35px);
+  justify-content: flex-start;
+  padding: 1px 4px;
+  background: transparent;
+  color: var(--aw-reference, #9c501c);
+}
+.rs-link-toggle::before {
+  border-top-style: dashed;
+}
+.rs-caption > span:last-child {
+  margin-left: auto;
+}
+.rs-pane .rs-link-toggle[aria-pressed="false"] {
+  color: var(--aw-muted, #50646e);
+}
+.rs-flow .rs-box:not(.rs-bar) .rs-label span {
+  white-space: normal;
+  font-size: 14px;
+  line-height: 1.18;
+  max-height: 2.36em;
+}
+.rs-box {
+  display: flex;
+  align-items: center;
+  background: var(--aw-raised, white);
+  border: 1px solid var(--aw-control, #bdcdd2);
+  border-left: 4px solid;
+  border-radius: 7px;
+  padding: 3px;
+  gap: 2px;
+}
+.rs-box:is(:hover, :focus-within) {
+  background: var(--aw-hover, #dee9ef);
+  outline: 1px solid var(--aw-accent, #10695f);
+}
+.rs-box button {
+  flex: none;
+  font-size: 15px;
+  padding: 1px 5px;
+  line-height: 1.2;
+  background: var(--aw-panel, #fff);
+}
+.rs-box button.rs-label {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--aw-ink, #1c3342);
+  text-align: left;
+  background: transparent;
+  height: 100%;
+  padding: 0 2px;
+}
+.rs-label span,
+.rs-label small {
+  display: block;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.rs-label small {
+  font-size: 12px;
+  color: var(--aw-muted, #50646e);
+  font-weight: 400;
+}
+.rs-bar {
+  padding-block: 0;
+  background: var(--aw-tint, #daf1ec);
+}
+.rs-box.rs-active {
+  outline: 2px solid var(--aw-accent, #10695f);
+}
+.rs-inspector {
+  position: absolute;
+  bottom: 4px;
+  right: 5px;
+  width: min(420px, calc(100% - 10px));
+  max-height: 75%;
+  background: var(--aw-panel, #fff);
+  box-shadow: 0 4px 24px var(--aw-shadow, #142b4226);
+  border: 1px solid var(--aw-control, #bdcdd2);
+  border-radius: 9px;
+  padding-top: 0;
+}
+.rs-sticky {
+  position: sticky;
+  top: 0;
+  background: var(--aw-panel, white);
+  padding: 7px 0;
+  border-bottom: 1px solid var(--aw-line, #d0ddde);
+}
+@container (max-height: 260px) {
+  .rs-sticky {
+    position: static;
+  }
+  .rs-inspector {
+    max-height: calc(100% - 8px);
+  }
+}
+@container (max-width: 335px) {
+  .rs-reader-bar,
+  .rs-tools {
+    padding: 4px 5px;
+    gap: 3px;
+  }
+  .rs-reader-bar button,
+  .rs-tools button {
+    padding-inline: 4px;
+  }
+  .rs-reader,
+  .rs-inspector {
+    padding-inline: 10px;
+  }
+  .rs-reader h2 {
+    font-size: 18px;
+  }
+  .rs-caption {
+    gap: 2px 6px;
+    padding: 3px 5px;
+  }
+}

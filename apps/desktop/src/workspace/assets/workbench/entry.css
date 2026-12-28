@@ -1,0 +1,15 @@
+.aw-shell .aw-strip > button.aw-related-assets {
+  width: auto;
+  padding-inline: 6px;
+  color: var(--aw-accent);
+  font-size: 12px;
+}
+
+@container (max-width: 440px) {
+  .aw-shell .aw-strip > button.aw-related-assets {
+    padding-inline: 3px;
+  }
+  .aw-related-assets span {
+    display: none;
+  }
+}

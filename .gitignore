@@ -1,0 +1,16 @@
+node_modules/
+target/
+dist/
+.local/
+/workspace/
+**/workspace/01_research/
+**/workspace/02_library/
+**/workspace/03_assets/
+.env
+.env.*
+*.pdf
+*.jsonl
+*.sqlite*
+pilot-team.json
+*.key
+*.pem

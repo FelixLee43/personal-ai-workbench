@@ -1,0 +1,82 @@
+/* Only the research workspace opts in. The desktop catalog and pilots share
+   the document, so don't change :root or any of their inherited variables. */
+.aw-shell[data-aw-theme] {
+  color-scheme: light;
+  --aw-bg: #e5ecef;
+  --aw-panel: #ffffff;
+  --aw-bar: #f1f5f7;
+  --aw-raised: #edf3f5;
+  --aw-input: #f8fafb;
+  --aw-line: #d0ddde;
+  --aw-control: #bdcdd2;
+  --aw-ink: #1c3342;
+  --aw-body: #2d4656;
+  --aw-muted: #50646e;
+  --aw-accent: #10695f;
+  --aw-accent-ink: #ffffff;
+  --aw-tint: #daf1ec;
+  --aw-hover: #dee9ef;
+  --aw-warn: #88500b;
+  --aw-error: #a73141;
+  --aw-dot: #c9d6db;
+  --aw-tree: #64818d;
+  --aw-flow: #196e60;
+  --aw-reference: #9c501c;
+  --aw-shadow: #142b4226;
+  --aw-scrim: #0e243e55;
+  --aw-green: var(--aw-accent);
+  --aw-leading: 1.82;
+  --aw-motion: 140ms;
+  accent-color: var(--aw-accent);
+  scrollbar-color: color-mix(in srgb, var(--aw-muted) 56%, var(--aw-panel)) transparent;
+}
+.aw-shell[data-aw-theme="night"] {
+  color-scheme: dark;
+  --aw-bg: #070f1d;
+  --aw-panel: #0d1828;
+  --aw-bar: #111f31;
+  --aw-raised: #142439;
+  --aw-input: #0a1424;
+  --aw-line: #26384e;
+  --aw-control: #364e68;
+  --aw-ink: #e5eefc;
+  --aw-body: #cddcf0;
+  --aw-muted: #a4b5cd;
+  --aw-accent: #8be8d7;
+  --aw-accent-ink: #092e2c;
+  --aw-tint: #17343b;
+  --aw-hover: #20354d;
+  --aw-warn: #f3bc7a;
+  --aw-error: #ff9d9e;
+  --aw-dot: #26374c;
+  --aw-tree: #829ebf;
+  --aw-flow: #74dcc1;
+  --aw-reference: #ffb06f;
+  --aw-shadow: #01071370;
+  --aw-scrim: #020914b5;
+}
+.aw-shell p {
+  color: var(--aw-body);
+}
+.aw-shell[data-aw-theme] :where(input, textarea)::placeholder {
+  color: var(--aw-muted);
+  opacity: 1;
+}
+.aw-shell[data-aw-theme] :focus-visible {
+  outline: 2px solid var(--aw-accent);
+  outline-offset: 1px;
+}
+:where(.aw-shell[data-aw-theme]) :is(button, .aw-divider, .aw-side-size) {
+  transition:
+    background-color var(--aw-motion),
+    color var(--aw-motion);
+}
+.aw-shell[data-aw-theme] ::selection {
+  color: var(--aw-accent-ink);
+  background: var(--aw-accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .aw-shell[data-aw-theme] {
+    --aw-motion: 0ms;
+  }
+}

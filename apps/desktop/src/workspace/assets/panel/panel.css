@@ -1,0 +1,395 @@
+.asset-panel {
+  container: assets / inline-size;
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--aw-panel, white);
+  color: var(--aw-body, #2d4656);
+  font:
+    13px/1.55 "Segoe UI",
+    "Microsoft YaHei UI",
+    sans-serif;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+
+  & * {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  & :is(button, select, input) {
+    background: transparent;
+    font: inherit;
+    color: inherit;
+    border: none;
+    border-radius: 4px;
+    padding: 0;
+  }
+  & button {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding: 4px 6px;
+  }
+  & button:hover:enabled {
+    background: var(--aw-hover);
+    color: var(--aw-ink);
+  }
+  & button:is([aria-current], [aria-expanded="true"]:not(.ap-toggle)) {
+    color: var(--aw-accent);
+    background: var(--aw-tint);
+  }
+  & :focus-visible {
+    outline: 2px solid var(--aw-accent);
+    outline-offset: -2px;
+  }
+  & svg {
+    flex: none;
+    width: 15px;
+    height: 15px;
+  }
+  & small {
+    font-size: 12px;
+    color: var(--aw-muted);
+    font-weight: normal;
+  }
+  & :is(h2, h3, p, ul, dl, dd) {
+    margin: 0;
+    padding: 0;
+  }
+  & h2 {
+    color: var(--aw-ink);
+    font-size: 19px;
+    margin: 10px 0 6px;
+  }
+  & h3 {
+    color: var(--aw-ink);
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  & h3 small {
+    padding-left: 6px;
+  }
+  & p {
+    font-size: 14px;
+    line-height: var(--aw-leading, 1.82);
+  }
+  & :is(.ap-tools, .ap-list, .ap-detail) {
+    overflow: auto;
+    overflow-anchor: none;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  & .ap-tools {
+    flex: none;
+    max-height: 50%;
+    font-size: 12px;
+    padding: 6px 8px 4px;
+    background: var(--aw-bar);
+    border-bottom: 1px solid var(--aw-line);
+  }
+  & :is(.ap-bar, .ap-meta, .ap-search, .ap-line, .ap-trail, .ap-trail > span) {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  & :is(.ap-bar, .ap-meta) > button {
+    flex: none;
+    white-space: nowrap;
+  }
+  & :is(.ap-back, .ap-action, .ap-switch) {
+    font-weight: 600;
+    color: var(--aw-accent);
+  }
+  & :is(.ap-search, select) {
+    border: 1px solid var(--aw-control);
+    border-radius: 5px;
+    padding: 0 7px;
+    background: var(--aw-input);
+    color: var(--aw-ink);
+    height: 29px;
+  }
+  & .ap-search {
+    color: var(--aw-muted);
+    flex: 1;
+    max-width: 480px;
+  }
+  & .ap-search:focus-within {
+    border-color: var(--aw-accent);
+  }
+  & .ap-search input {
+    outline: none;
+    width: 100%;
+    color: var(--aw-ink);
+    font-size: 13px;
+  }
+  & .ap-filters {
+    margin: 6px 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+    gap: 5px 9px;
+    max-width: 780px;
+  }
+  & select {
+    width: 100%;
+    text-overflow: ellipsis;
+  }
+  & .ap-meta {
+    flex-wrap: wrap;
+    color: var(--aw-muted);
+    min-height: 26px;
+    margin-top: 4px;
+    gap: 5px 10px;
+  }
+  & .ap-meta button {
+    padding: 3px 5px;
+  }
+  & .ap-meta .ap-study {
+    color: var(--aw-accent);
+    background: var(--aw-tint);
+    max-width: min(calc(100% - 125px), 520px);
+  }
+  & .ap-study span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  & .ap-meta .ap-switch {
+    display: none;
+    margin-left: auto;
+  }
+  & .ap-columns {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: clamp(240px, 32%, 365px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+  & .ap-list {
+    padding: 5px;
+    background: var(--aw-input);
+    border-right: 1px solid var(--aw-line);
+  }
+  & ul {
+    list-style: none;
+  }
+  & .ap-row {
+    display: flex;
+    align-items: flex-start;
+  }
+  & .ap-toggle {
+    width: 21px;
+    padding: 8px 0;
+    flex: none;
+    color: var(--aw-muted);
+  }
+  & :is(.ap-pick, .ap-hit-name) {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    justify-content: flex-start;
+    flex: 1;
+    padding: 5px 4px;
+  }
+  & [data-kind="category"] .ap-pick {
+    font-weight: 600;
+    padding-block: 7px;
+  }
+  & .ap-pick small {
+    margin-left: auto;
+    padding-left: 3px;
+    flex: none;
+  }
+  & :is(.ap-pick, .ap-hit-name) svg {
+    margin-top: 3px;
+    color: var(--aw-muted);
+  }
+  & :is(.ap-pick, .ap-hit-name) b {
+    font-size: 12px;
+    color: var(--aw-accent);
+  }
+  & [data-kind="reference"] :is(svg, b) {
+    color: var(--aw-reference);
+  }
+  & .ap-hit {
+    display: block;
+    padding: 8px 9px;
+    width: 100%;
+    border-bottom: 1px solid var(--aw-line);
+  }
+  & .ap-hit-name {
+    padding: 0;
+  }
+  & .ap-hit > :is(small, .ap-reason, .ap-mention) {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+  }
+  & .ap-reason b {
+    color: var(--aw-accent);
+  }
+  & .ap-list button[aria-current] {
+    box-shadow: inset 3px 0 var(--aw-accent);
+  }
+  & .ap-empty {
+    font-size: 13px;
+    color: var(--aw-muted);
+    padding: 16px;
+  }
+  & .ap-unmatched {
+    padding: 12px 7px;
+  }
+  & .ap-unmatched > div {
+    margin-top: 10px;
+  }
+
+  & .ap-detail {
+    container: asset-detail / inline-size;
+  }
+  & .ap-page {
+    padding: 12px clamp(12px, 4cqi, 34px) 32px;
+    margin-inline: auto;
+    max-width: 890px;
+    line-height: var(--aw-leading, 1.82);
+  }
+  & :is(.ap-line, .ap-trail) {
+    flex-wrap: wrap;
+  }
+  & .ap-line {
+    justify-content: space-between;
+  }
+  & .ap-trail {
+    color: var(--aw-muted);
+    font-size: 12px;
+  }
+  & .ap-trail button {
+    padding: 2px;
+  }
+  & .ap-trail .ap-action {
+    margin-left: auto;
+  }
+  & .ap-jumps {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 6px 0 0 -5px;
+    font-size: 12px;
+    color: var(--aw-accent);
+  }
+  & .ap-jumps button {
+    padding: 2px 5px;
+  }
+  & .ap-page dl {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 3px 14px;
+    padding: 10px 0 0;
+  }
+  & dt {
+    color: var(--aw-muted);
+  }
+  & .ap-page section {
+    border-top: 1px solid var(--aw-line);
+    margin-top: 15px;
+    padding-top: 12px;
+  }
+  & .ap-child {
+    width: 100%;
+    padding-inline: 0;
+    gap: 10px;
+    justify-content: flex-start;
+  }
+  & .ap-child small {
+    flex: none;
+  }
+  & .ap-child svg {
+    margin-left: auto;
+    color: var(--aw-muted);
+  }
+  & .ap-action {
+    flex: none;
+    font-size: 12px;
+    background: var(--aw-tint);
+    padding: 3px 7px;
+  }
+  & .ap-ref {
+    border-left: 2px solid var(--aw-reference);
+    margin: 8px 0;
+    padding: 2px 0 2px 10px;
+  }
+  & :is(.ap-ref, .ap-citation) .ap-action {
+    margin-left: auto;
+  }
+  & :is(.ap-citation + .ap-citation, .ap-version + .ap-version) {
+    border-top: 1px dashed var(--aw-line);
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+  & .ap-mention {
+    display: block;
+  }
+  & .ap-mention b {
+    margin-right: 6px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  & .ap-mention [data-kind="uses"] {
+    color: var(--aw-accent);
+  }
+  & :is(.ap-warning, [data-match="missing"], [data-match="changed"], [data-kind="considering"]) {
+    color: var(--aw-warn);
+  }
+  & .ap-sources {
+    display: grid;
+    gap: 0 22px;
+  }
+  & .ap-sources strong {
+    display: block;
+    margin-top: 8px;
+  }
+  & code {
+    display: block;
+    font:
+      12px/1.65 Consolas,
+      monospace;
+    color: var(--aw-muted);
+  }
+
+  @container asset-detail (min-width: 610px) {
+    & .ap-sources {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @container assets (max-width: 619px) {
+    & .ap-columns {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & .ap-meta .ap-switch {
+      display: flex;
+    }
+    /* Keep the two scroll boxes laid out while switching between them. */
+    & :is(.ap-list, .ap-detail) {
+      grid-area: 1/1;
+      border: none;
+    }
+    &[data-reading="true"] .ap-list,
+    &[data-reading="false"] .ap-detail {
+      visibility: hidden;
+    }
+  }
+  @container assets (max-width: 355px) {
+    & .ap-bar button {
+      gap: 1px;
+      padding-inline: 3px;
+    }
+    & .ap-bar button svg {
+      display: none;
+    }
+    & .ap-meta {
+      gap: 3px;
+    }
+  }
+}

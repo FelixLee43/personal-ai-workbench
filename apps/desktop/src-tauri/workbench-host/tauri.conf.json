@@ -1,0 +1,13 @@
+{
+  "productName": "科研工作台",
+  "version": "0.9.0",
+  "identifier": "local.personal.workbench.research",
+  "build": { "frontendDist": "../../../../.local/research-desktop/ui" },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": "default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'"
+    }
+  },
+  "bundle": { "active": false, "icon": ["icons/workbench.ico"] }
+}

@@ -1,0 +1,821 @@
+.aw-shell {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--aw-bg);
+  color: var(--aw-ink);
+  font:
+    14px/1.5 "Segoe UI",
+    "Microsoft YaHei UI",
+    sans-serif;
+}
+.aw-shell * {
+  box-sizing: border-box;
+}
+.aw-header,
+.aw-tools,
+.aw-strip,
+.aw-tabs,
+.aw-row,
+.aw-doc {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.aw-shell :is(.aw-header, .aw-tools, .aw-strip, .aw-card, .aw-dialog) :is(button, select, input) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 26px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  white-space: nowrap;
+}
+.aw-shell :is(.aw-header, .aw-tools, .aw-dialog) :is(input, select) {
+  border-color: var(--aw-control);
+  background: var(--aw-input);
+  color: var(--aw-ink);
+}
+.aw-shell :is(.aw-header, .aw-tools, .aw-strip, .aw-card, .aw-dialog) button:hover:enabled {
+  background: var(--aw-hover);
+  color: var(--aw-ink);
+}
+.aw-shell button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.aw-header {
+  background: var(--aw-bar);
+  color: var(--aw-body);
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  gap: 6px 10px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--aw-line);
+  max-height: 40%;
+  overflow: auto;
+  flex-shrink: 0;
+}
+.aw-header > b {
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--aw-accent);
+  margin-right: 6px;
+}
+.aw-header > select {
+  width: 115px;
+}
+.aw-header > select.aw-dataset {
+  width: 11.5em;
+}
+.aw-header > .aw-theme-toggle {
+  margin-left: auto;
+}
+.aw-doc {
+  border-left: 1px solid var(--aw-line);
+  padding-left: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.aw-doc > span {
+  color: var(--aw-muted);
+}
+.aw-doc > span[role="alert"] {
+  color: var(--aw-error);
+}
+.aw-shell .aw-doc > button:first-of-type,
+.aw-shell .aw-dialog button:last-child {
+  color: var(--aw-accent-ink);
+  background: var(--aw-accent);
+}
+.aw-shell :is(.aw-doc > button:first-of-type, .aw-dialog button:last-child):enabled:hover {
+  background: color-mix(in srgb, var(--aw-accent) 85%, var(--aw-ink));
+  color: var(--aw-accent-ink);
+}
+.aw-compare {
+  max-width: min(620px, 100%);
+  max-height: 145px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--aw-warn) 10%, var(--aw-panel));
+}
+.aw-compare b {
+  color: var(--aw-warn);
+}
+.aw-shell .aw-compare button {
+  margin-top: 4px;
+  color: var(--aw-accent);
+  background: var(--aw-panel);
+  white-space: normal;
+}
+.aw-workspace {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.aw-frame {
+  min-width: 0;
+  padding: 5px;
+  scrollbar-width: thin;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.aw-split {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+}
+.aw-divider {
+  touch-action: none;
+  cursor: col-resize;
+}
+.aw-y > .aw-divider {
+  cursor: row-resize;
+}
+.aw-divider:hover,
+.aw-divider:active {
+  background: var(--aw-accent);
+  border-radius: 3px;
+}
+.aw-group,
+.aw-board {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  background: var(--aw-panel);
+  overflow: hidden;
+}
+.aw-group {
+  container-type: inline-size;
+  border: 1px solid var(--aw-line);
+  border-radius: 7px;
+}
+.aw-group[data-active="true"] {
+  border-color: color-mix(in srgb, var(--aw-accent) 35%, var(--aw-line));
+}
+.aw-strip {
+  background: var(--aw-bar);
+  color: var(--aw-muted);
+  border-bottom: 1px solid var(--aw-line);
+  gap: 0;
+  padding: 0 3px 0 0;
+  font-size: 13px;
+  flex: none;
+}
+.aw-strip svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.aw-shell .aw-strip > button {
+  padding: 3px;
+  width: 26px;
+  height: 28px;
+  flex: none;
+}
+.aw-tabs {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 0;
+}
+.aw-tab-item {
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid transparent;
+  flex: none;
+  max-width: min(198px, 100%);
+  min-width: 0;
+}
+.aw-shell .aw-tab-item button[role="tab"] {
+  height: 36px;
+  flex: 1;
+  border-radius: 0;
+  padding: 7px 1px 5px 10px;
+  touch-action: none;
+  cursor: grab;
+  background: transparent;
+}
+.aw-shell .aw-tab-item .aw-tab-close {
+  min-height: 0;
+  height: 20px;
+  width: 20px;
+  flex: none;
+  margin-right: 4px;
+  padding: 1px;
+  opacity: 0;
+}
+.aw-tab-item[data-selected="true"] {
+  background: var(--aw-tint);
+  color: var(--aw-accent);
+  border-color: color-mix(in srgb, var(--aw-accent) 53%, transparent);
+  font-weight: 600;
+}
+.aw-group[data-active="true"] > .aw-strip .aw-tab-item[data-selected="true"] {
+  border-color: var(--aw-accent);
+}
+.aw-shell .aw-tab-item button:focus-visible {
+  outline-offset: -2px;
+}
+.aw-shell .aw-tab-item:hover .aw-tab-close:enabled,
+.aw-shell .aw-tab-item:focus-within .aw-tab-close:enabled,
+.aw-shell .aw-tab-item[data-selected="true"] .aw-tab-close:enabled {
+  opacity: 1;
+}
+.aw-shell .aw-strip .aw-close-group:not(:disabled):hover,
+.aw-shell .aw-tab-item .aw-tab-close:hover:enabled {
+  background: color-mix(in srgb, var(--aw-error) 12%, var(--aw-panel));
+  color: var(--aw-error);
+}
+.aw-tabs span,
+.aw-shell .aw-card :is(.aw-origin, .aw-handle) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.aw-content {
+  min-height: 0;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+.aw-empty {
+  padding: 20px;
+  color: var(--aw-muted);
+}
+.aw-tools {
+  font-size: 12px;
+  flex-wrap: wrap;
+  padding: 6px 7px;
+  gap: 2px;
+  color: var(--aw-body);
+  flex: none;
+  max-height: max(62px, 44%);
+  overflow: auto;
+  scrollbar-width: thin;
+  border-bottom: 1px solid var(--aw-line);
+}
+.aw-tools select {
+  flex: 1 0 108px;
+  max-width: 165px;
+}
+.aw-board > .aw-tools > input.aw-board-name {
+  flex: 1 1 180px;
+  grid-column: 1 / 3;
+  min-width: 0;
+  outline: 1px solid var(--aw-accent);
+}
+.aw-shell .aw-tools > button[data-linked="true"] {
+  background: var(--aw-tint);
+  color: var(--aw-accent);
+}
+.aw-links {
+  width: min(440px, 92vw);
+  max-height: min(620px, 84vh);
+  padding: 16px 18px;
+  background: var(--aw-panel);
+  color: var(--aw-body);
+  font-size: 13px;
+  border: 1px solid var(--aw-control);
+  border-radius: 12px;
+  box-shadow: 0 14px 48px var(--aw-shadow);
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+}
+.aw-links::backdrop {
+  background: var(--aw-scrim);
+}
+.aw-links strong {
+  font-size: 16px;
+  color: var(--aw-ink);
+}
+.aw-links :is(strong, span) {
+  flex: 1;
+}
+.aw-links svg {
+  flex: none;
+}
+.aw-links h3 {
+  font: inherit;
+  font-weight: 600;
+  margin: 0 0 5px;
+}
+.aw-links p {
+  color: var(--aw-muted);
+  margin: 8px 0 16px;
+}
+.aw-links .aw-row {
+  font-size: inherit;
+  gap: 8px;
+}
+.aw-links .aw-linked {
+  color: var(--aw-accent);
+  padding: 3px 6px 3px 10px;
+  background: var(--aw-tint);
+}
+.aw-links label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 8px;
+}
+.aw-shell .aw-tools .aw-links input {
+  cursor: text;
+  flex: 1;
+  padding: 6px 9px;
+}
+.aw-link-list {
+  max-height: 31vh;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.aw-shell .aw-tools .aw-link-list button {
+  width: 100%;
+  padding: 7px 10px;
+  text-align: left;
+  white-space: normal;
+}
+.aw-link-list svg {
+  color: var(--aw-accent);
+}
+.aw-stage {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  scrollbar-width: thin;
+  background: var(--aw-input);
+}
+.aw-world {
+  position: relative;
+  transform-origin: 0 0;
+  background: radial-gradient(var(--aw-dot) 0.9px, transparent 1px) 0 0/18px 18px;
+}
+.aw-card {
+  position: absolute;
+  border: 1px solid var(--aw-control);
+  border-left: 3px solid var(--aw-accent);
+  border-radius: 8px;
+  background: var(--aw-raised);
+  display: flex;
+  flex-direction: column;
+  padding: 7px 9px;
+  box-shadow: 0 3px 10px var(--aw-shadow);
+  gap: 5px;
+}
+.aw-card:hover,
+.aw-card:focus-within {
+  outline: 1px solid var(--aw-accent);
+}
+.aw-memo {
+  background: color-mix(in srgb, var(--aw-warn) 9%, var(--aw-panel));
+  border-left-color: var(--aw-warn);
+}
+.aw-row {
+  font-size: 12px;
+  gap: 2px;
+}
+.aw-shell .aw-card button {
+  padding: 2px 4px;
+  color: var(--aw-accent);
+  flex: none;
+}
+.aw-shell .aw-card :is(.aw-handle, .aw-origin) {
+  display: block;
+  flex: 1;
+  text-align: left;
+}
+.aw-shell .aw-card .aw-handle {
+  font-weight: 600;
+  font-size: 14px;
+  touch-action: none;
+  cursor: grab;
+}
+.aw-shell .aw-memo .aw-handle {
+  color: var(--aw-warn);
+}
+.aw-card.aw-moving {
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform;
+  outline: 2px solid var(--aw-accent);
+  box-shadow: 0 8px 20px var(--aw-shadow);
+}
+.aw-shell .aw-card .aw-origin {
+  color: var(--aw-muted);
+}
+.aw-paper,
+.aw-card textarea {
+  display: block;
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  resize: none;
+  margin: 0;
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  line-height: 1.7;
+  color: var(--aw-body);
+  white-space: pre-wrap;
+  scrollbar-width: thin;
+  overflow-wrap: anywhere;
+}
+.aw-corner {
+  width: 12px;
+  height: 12px;
+  border-right: 2px solid var(--aw-muted);
+  border-bottom: 2px solid var(--aw-muted);
+  flex: none;
+  cursor: nwse-resize;
+  align-self: flex-end;
+  touch-action: none;
+}
+.aw-zone,
+.aw-ghost,
+.aw-notice {
+  pointer-events: none;
+  z-index: 1000;
+  position: fixed;
+  border-radius: 6px;
+}
+.aw-zone {
+  background: color-mix(in srgb, var(--aw-accent) 14%, transparent);
+  border: 2px solid var(--aw-accent);
+}
+.aw-ghost,
+.aw-notice {
+  background: var(--aw-tint);
+  border: 1px solid var(--aw-accent);
+  color: var(--aw-ink);
+  box-shadow: 0 6px 20px var(--aw-shadow);
+  max-width: 90%;
+  overflow-wrap: anywhere;
+  padding: 7px 12px;
+  font-size: 13px;
+}
+.aw-notice {
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1002;
+}
+.aw-shade {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--aw-scrim);
+  z-index: 1001;
+}
+.aw-dialog {
+  display: grid;
+  gap: 12px;
+  width: min(400px, 90%);
+  max-height: 85%;
+  overflow: auto;
+  background: var(--aw-raised);
+  border: 1px solid var(--aw-control);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 16px 48px var(--aw-shadow);
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.aw-dialog small,
+.aw-blank small,
+.aw-side-list > p {
+  color: var(--aw-muted);
+}
+.aw-dialog > div:not(.aw-row) {
+  background: var(--aw-input);
+  color: var(--aw-body);
+  line-height: var(--aw-leading);
+  border-radius: 6px;
+  padding: 10px 12px;
+  max-height: 36vh;
+  overflow: auto;
+}
+.aw-dialog > div {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  justify-content: flex-end;
+}
+.aw-shell .aw-side-toggle[aria-expanded="true"] {
+  color: var(--aw-accent);
+  background: var(--aw-tint);
+}
+.aw-side {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  position: relative;
+  border-right: 1px solid var(--aw-line);
+  background: var(--aw-panel);
+  color: var(--aw-body);
+  overflow: hidden;
+  min-width: 162px;
+  max-width: 31%;
+  font-size: 13px;
+}
+.aw-side svg,
+.aw-blank svg,
+.aw-shell .aw-side svg:not([width="32"]) {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  stroke-width: 1.7;
+}
+.aw-side-caption,
+.aw-section-title,
+.aw-nav-row,
+.aw-search {
+  display: flex;
+  align-items: center;
+}
+.aw-side-caption {
+  justify-content: space-between;
+  padding: 6px 7px 4px 13px;
+  font-size: 14px;
+  color: var(--aw-ink);
+}
+.aw-side-caption strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.aw-section > small {
+  display: block;
+  padding: 3px 6px;
+  color: var(--aw-muted);
+}
+.aw-shell .aw-side button,
+.aw-shell .aw-blank button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  color: inherit;
+  padding: 5px;
+  font: inherit;
+  border-radius: 4px;
+  min-width: 0;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+.aw-shell .aw-side .aw-entry {
+  width: 100%;
+  padding: 4px 6px;
+  min-height: 27px;
+}
+.aw-entry span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.aw-entry span.aw-result {
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.aw-entry small {
+  display: block;
+  color: var(--aw-muted);
+}
+.aw-entry svg {
+  color: var(--aw-muted);
+}
+.aw-entry:is(:hover, [data-current="true"]) svg {
+  color: var(--aw-accent);
+}
+.aw-side .aw-entry[data-current="true"] {
+  color: var(--aw-accent);
+  background: var(--aw-tint);
+  font-weight: 600;
+}
+.aw-shell .aw-side button:hover,
+.aw-shell .aw-blank button:hover {
+  background: var(--aw-hover);
+  color: var(--aw-ink);
+}
+.aw-search {
+  margin: 4px 10px 10px;
+  background: var(--aw-input);
+  padding: 0 6px;
+  border: 1px solid var(--aw-control);
+  border-radius: 5px;
+  gap: 4px;
+  color: var(--aw-muted);
+}
+.aw-search:focus-within {
+  border-color: var(--aw-accent);
+}
+.aw-shell .aw-side .aw-search input {
+  color: var(--aw-ink);
+  border: none;
+  background: none;
+  font: inherit;
+  padding: 5px 0;
+  min-width: 0;
+  flex: 1;
+  outline: none;
+}
+.aw-side .aw-search button {
+  padding: 2px;
+}
+.aw-side-list {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  padding-bottom: 12px;
+  scrollbar-width: thin;
+}
+.aw-section {
+  border-top: 1px solid var(--aw-line);
+  padding: 3px 7px 6px;
+}
+.aw-shell .aw-section-title > button:first-child {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--aw-muted);
+  padding-left: 1px;
+}
+.aw-shell .aw-nav-row .aw-entry {
+  flex: 1;
+  padding-left: 1px;
+}
+.aw-shell .aw-nav-row .aw-disclose,
+.aw-indent {
+  flex: none;
+  width: 17px;
+  padding: 3px 0;
+}
+.aw-turn {
+  transform: rotate(90deg);
+}
+.aw-side-list > p {
+  padding: 4px 15px;
+}
+.aw-side-size {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  cursor: col-resize;
+  touch-action: none;
+}
+.aw-side-size:hover,
+.aw-side-size:active {
+  background: var(--aw-accent);
+}
+.aw-blank {
+  display: flex;
+  overflow: auto;
+  height: 100%;
+  padding: 10px;
+  background: var(--aw-panel);
+}
+.aw-blank-inner {
+  margin: auto;
+  width: min(100%, 345px);
+  display: grid;
+  gap: 9px;
+  padding: 8px;
+}
+.aw-blank-inner strong {
+  color: var(--aw-ink);
+  font-size: 15px;
+}
+.aw-blank-inner label,
+.aw-choices {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.aw-blank-inner label {
+  color: var(--aw-muted);
+}
+.aw-blank-inner label select {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  font-size: 13px;
+  background: var(--aw-input);
+  padding: 5px;
+  border: 1px solid var(--aw-control);
+  border-radius: 4px;
+  color: var(--aw-ink);
+}
+.aw-shell .aw-blank button {
+  background: var(--aw-tint);
+  color: var(--aw-accent);
+  padding: 5px 8px;
+  font-size: 13px;
+}
+@container (max-width: 335px) {
+  .aw-strip {
+    font-size: 12px;
+    padding-right: 1px;
+  }
+  .aw-shell .aw-strip > button {
+    width: 21px;
+    padding-inline: 2px;
+  }
+  .aw-shell .aw-tab-item button[role="tab"] {
+    padding-left: 5px;
+  }
+  .aw-shell .aw-tab-item .aw-tab-close {
+    margin-right: 1px;
+  }
+  .aw-tools {
+    padding: 4px;
+    gap: 1px;
+  }
+  .aw-shell .aw-tools button {
+    padding-inline: 4px;
+  }
+}
+@container (max-width: 390px) {
+  /* Keep all three zoom buttons together even in narrow panes. */
+  .aw-board > .aw-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+  }
+  .aw-board > .aw-tools > select {
+    max-width: none;
+  }
+  .aw-board > .aw-tools > button[aria-label="撤销面板操作"] {
+    justify-self: start;
+  }
+}
+@media (max-width: 970px) {
+  .aw-header {
+    padding: 5px 7px;
+    gap: 4px 6px;
+    font-size: 12px;
+  }
+  .aw-header > select {
+    width: 102px;
+  }
+  .aw-side {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 6;
+    box-shadow: 5px 0 16px var(--aw-shadow);
+    max-width: 70%;
+  }
+}
+@media (max-width: 930px) {
+  .aw-header:has(> .aw-dataset) .aw-doc {
+    flex-basis: calc(100% - 136px);
+    border: none;
+    padding-left: 0;
+  }
+}
+.aw-tab-count,
+.aw-tab-group {
+  color: var(--aw-muted);
+  font-size: 11px;
+  padding: 3px 11px;
+  font-weight: 400;
+}
+.aw-tab-count {
+  font-variant-numeric: tabular-nums;
+}

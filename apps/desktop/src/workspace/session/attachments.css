@@ -1,0 +1,179 @@
+.wa-attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 4px 1px 6px;
+  min-width: 0;
+  text-align: left;
+}
+.wa-attachments[data-draft="true"] {
+  max-height: 140px;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding-right: 5px;
+}
+.wa-attachments[data-draft="false"] {
+  justify-content: flex-end;
+  margin: 12px 0 0;
+}
+.wa-attachments + .cs-input {
+  margin-top: 4px;
+}
+.aw-shell .wa-attachments .wa-card {
+  position: relative;
+  display: flex;
+  width: min(236px, 100%);
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--aw-line);
+  border-radius: 13px;
+  background: var(--aw-panel);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--aw-shadow) 35%, transparent);
+}
+.aw-shell .wa-attachments .wa-card .wa-open {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: none;
+  border-radius: inherit;
+  padding: 9px 14px 9px 9px;
+  width: 100%;
+  min-width: 0;
+  cursor: pointer;
+  text-align: left;
+  color: var(--aw-ink);
+  font: inherit;
+}
+.aw-shell .wa-card .wa-open:hover {
+  background: var(--aw-input);
+}
+.wa-meta {
+  display: block;
+  min-width: 0;
+  line-height: 1.45;
+}
+.wa-meta > * {
+  display: block;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.aw-shell .wa-meta strong {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--aw-ink);
+}
+.wa-meta > span {
+  font-size: 12px;
+  color: var(--aw-muted);
+  margin-top: 2px;
+}
+.wa-symbol {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 36px;
+  border-radius: 9px;
+  color: white;
+  background: #457abd;
+}
+.wa-symbol[data-type="便笺"] {
+  background: #b2782d;
+}
+.wa-symbol[data-type="对话摘录"],
+.wa-symbol[data-type="批注"] {
+  background: #8465c4;
+}
+.wa-symbol[data-type="科研资产"],
+.wa-symbol[data-type="正文选段"] {
+  background: #217d73;
+}
+.aw-shell .wa-symbol svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.8;
+}
+.aw-shell .wa-attachments .wa-card .wa-remove {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--aw-panel);
+  background: var(--aw-ink);
+  color: var(--aw-panel);
+  cursor: pointer;
+}
+.aw-shell .wa-card .wa-remove:hover {
+  background: var(--aw-error);
+}
+.aw-shell .wa-remove svg {
+  width: 11px;
+  height: 11px;
+  stroke-width: 2.5;
+}
+.wa-preview {
+  width: min(540px, 90vw);
+  padding: 0;
+  max-height: 78vh;
+  color: var(--aw-ink);
+  border: 1px solid var(--aw-line);
+  border-radius: 18px;
+  background: var(--aw-panel);
+  box-shadow: 0 10px 40px var(--aw-shadow);
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.wa-preview[open] {
+  display: flex;
+  flex-direction: column;
+}
+.wa-preview::backdrop {
+  background: var(--aw-scrim);
+}
+.wa-preview header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--aw-line);
+}
+.wa-preview header > div {
+  min-width: 0;
+}
+.wa-preview header > div > div {
+  color: var(--aw-muted);
+  font-size: 12px;
+  user-select: text;
+}
+.wa-preview header > svg {
+  flex: none;
+  color: var(--aw-accent);
+}
+.aw-shell .wa-preview header button {
+  margin-left: auto;
+  display: flex;
+  padding: 5px;
+  cursor: pointer;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--aw-body);
+}
+.aw-shell .wa-preview header button:hover {
+  background: var(--aw-hover);
+}
+.wa-preview section {
+  white-space: pre-wrap;
+  line-height: 1.75;
+  overflow: auto;
+  user-select: text;
+  padding: 16px 20px;
+}

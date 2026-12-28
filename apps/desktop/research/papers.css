@@ -1,0 +1,753 @@
+.wp-papers {
+  container: papers / inline-size;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  background: var(--aw-panel);
+  color: var(--aw-body);
+  font-size: 13px;
+  line-height: 1.55;
+  --wp-top: color-mix(in srgb, var(--aw-bar) 45%, var(--aw-panel));
+}
+.wp-papers:where(:not([data-reading])),
+.wp-pdf {
+  & :is(button, input, select, textarea) {
+    min-width: 0;
+    max-width: 100%;
+    border: 0;
+    border-radius: 6px;
+    padding: 5px 8px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+  }
+  & button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    text-align: left;
+    cursor: pointer;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  & :is(button, input, select):disabled {
+    cursor: default;
+    opacity: 0.56;
+  }
+  & button:hover:enabled {
+    background: var(--aw-hover);
+  }
+  & :is(input, select, textarea) {
+    background: var(--aw-input);
+    border: 1px solid var(--aw-line);
+  }
+  & :is(small, summary) {
+    color: var(--aw-muted);
+    font-size: 12px;
+  }
+  & svg {
+    width: 15px;
+    height: 15px;
+    stroke-width: 1.7;
+    flex: none;
+  }
+  & :is(.wp-open, .wp-dialog .wp-open) {
+    color: var(--aw-accent-ink);
+    background: var(--aw-accent);
+  }
+  & .wp-open:hover:enabled {
+    background: color-mix(in srgb, var(--aw-accent) 86%, var(--aw-ink));
+    color: var(--aw-accent-ink);
+  }
+}
+.wp-head,
+.wp-filters,
+.wp-active-filters,
+.wp-tabs,
+.wp-actions,
+.wp-branch,
+.wp-groups,
+.wp-dialog-title,
+.wp-subhead,
+.wp-shelf-top,
+.wp-warning {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.wp-papers .wp-head,
+.wp-papers .wp-filters,
+.wp-active-filters,
+.wp-warning {
+  flex: none;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--aw-line);
+}
+.wp-head .wp-toggle,
+.wp-head .wp-filter {
+  padding: 6px;
+}
+.wp-head .wp-filter[aria-expanded="true"],
+.wp-head .wp-toggle[aria-expanded="true"] {
+  color: var(--aw-accent);
+  background: var(--aw-tint);
+}
+.wp-head .wp-filter svg,
+.wp-head .wp-toggle svg {
+  width: 16px;
+  height: 16px;
+}
+.wp-head .wp-tabs {
+  align-self: stretch;
+  gap: 1px;
+  flex-wrap: nowrap;
+  background: var(--aw-input);
+  border-radius: 7px;
+}
+.wp-papers .wp-tabs button {
+  white-space: nowrap;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 9px;
+}
+.wp-head .wp-tabs button[aria-pressed="true"] {
+  background: var(--aw-tint);
+  color: var(--aw-accent);
+  font-weight: 600;
+}
+.wp-search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1 1 195px;
+  min-width: 0;
+  padding: 0 9px;
+  color: var(--aw-muted);
+  border: 1px solid var(--aw-line);
+  border-radius: 8px;
+  background: var(--aw-input);
+}
+.wp-search:focus-within {
+  border-color: var(--aw-accent);
+}
+.aw-shell[data-aw-theme] .wp-head .wp-search input {
+  width: 100%;
+  padding: 4px 0;
+  outline: none;
+  border: 0;
+  color: var(--aw-ink);
+}
+.wp-filters,
+.wp-active-filters {
+  max-height: 28%;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.wp-filters select {
+  flex: 1 1 105px;
+  max-width: 215px;
+}
+.wp-filters button {
+  color: var(--aw-accent);
+}
+.wp-papers .wp-active-filters button {
+  border-radius: 12px;
+  padding: 2px 7px;
+  color: var(--aw-accent);
+  background: var(--aw-tint);
+}
+.wp-active-filters button span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wp-warning {
+  font-size: 12px;
+  color: var(--aw-error);
+  overflow-wrap: anywhere;
+}
+.wp-warning button {
+  margin-left: auto;
+  text-decoration: underline;
+}
+.wp-content {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(234px, 36%) minmax(0, 1fr);
+}
+.wp-papers[data-wide="true"][data-shelf="true"] .wp-content {
+  grid-template-columns: clamp(170px, 19%, 260px) minmax(270px, 33%) minmax(0, 1fr);
+}
+.wp-content :is(.wp-shelf, .wp-list, .wp-detail),
+.wp-dialog,
+.wp-members {
+  overflow: auto;
+  min-width: 0;
+  scrollbar-width: thin;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+.wp-content .wp-shelf {
+  background: var(--wp-top);
+  border-right: 1px solid var(--aw-line);
+  padding: 6px 7px 16px;
+}
+.wp-shelf .wp-shelf-top,
+.wp-subhead {
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 25px;
+  color: var(--aw-muted);
+  padding: 2px 4px 2px 7px;
+}
+.wp-subhead {
+  border-top: 1px solid var(--aw-line);
+  margin-top: 8px;
+  padding-top: 7px;
+}
+.wp-subhead span {
+  margin-right: auto;
+}
+.wp-shelf-top button {
+  margin: 0 0 0 auto;
+}
+.wp-shelf .wp-shelf-top button,
+.wp-subhead button {
+  padding: 4px;
+}
+.wp-shelf .wp-folder,
+.wp-branch button[aria-pressed] {
+  width: 100%;
+  min-width: 0;
+  padding: 5px 7px;
+  justify-content: flex-start;
+  gap: 7px;
+  text-align: left;
+}
+.wp-shelf :is(.wp-folder, .wp-branch button) span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+.wp-shelf .wp-folder[aria-pressed="true"],
+.wp-branch button[aria-pressed="true"] {
+  color: var(--aw-accent);
+  background: var(--aw-tint);
+  font-weight: 600;
+}
+.wp-shelf svg {
+  color: var(--aw-muted);
+}
+.wp-shelf [aria-pressed="true"] svg {
+  color: var(--aw-accent);
+}
+.wp-branch {
+  gap: 0;
+  flex-wrap: nowrap;
+}
+.wp-branch .wp-fold {
+  width: 18px;
+  flex: none;
+  padding: 5px 1px;
+}
+.wp-branch button[aria-pressed] {
+  padding-left: 3px;
+}
+.wp-shelf .wp-tag-toggle {
+  margin-top: 12px;
+  border-top: 1px solid var(--aw-line);
+}
+.wp-tags input {
+  width: 100%;
+  margin: 4px 0;
+}
+.wp-papers[data-wide="false"] .wp-shelf {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 2;
+  box-shadow: 4px 0 24px var(--aw-shadow);
+  width: min(292px, 94%);
+}
+.wp-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--aw-scrim);
+}
+.wp-list {
+  border-right: 1px solid var(--aw-line);
+}
+.wp-empty {
+  padding: 12px;
+}
+.wp-empty button {
+  color: var(--aw-accent);
+}
+.wp-papers .wp-item {
+  display: block;
+  cursor: grab;
+  width: 100%;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--aw-line);
+  border-radius: 0;
+}
+.wp-item strong {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-weight: 500;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--aw-ink);
+}
+.wp-papers .wp-item small {
+  display: block;
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wp-papers .wp-item .wp-item-state {
+  color: var(--aw-accent);
+  font-variant-numeric: tabular-nums;
+}
+.wp-item[aria-current="true"] {
+  background: var(--aw-tint);
+  box-shadow: inset 3px 0 var(--aw-accent);
+}
+.wp-item[aria-current="true"] strong {
+  color: var(--aw-accent);
+  font-weight: 600;
+}
+.wp-detail {
+  padding: 15px 19px 32px;
+  user-select: text;
+}
+.wp-detail .wp-back {
+  display: none;
+}
+.wp-detail .wp-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--aw-accent);
+  font-weight: 500;
+}
+.wp-detail h2 {
+  font-size: 17px;
+  line-height: 1.43;
+  margin: 0;
+  color: var(--aw-ink);
+  cursor: grab;
+  user-select: none;
+}
+.wp-detail h2 svg {
+  margin-right: 5px;
+  color: var(--aw-muted);
+}
+.wp-detail .wp-original {
+  font-size: 14px;
+  line-height: 1.46;
+  margin: 5px 0;
+}
+.wp-detail .wp-credit {
+  margin-top: 6px;
+  color: var(--aw-muted);
+}
+.wp-credit span {
+  display: block;
+}
+.wp-detail .wp-versions {
+  display: block;
+  font-size: 12px;
+  color: var(--aw-muted);
+  margin-top: 10px;
+}
+.wp-detail .wp-version {
+  display: block;
+  width: 100%;
+  margin-top: 3px;
+}
+.wp-actions {
+  margin: 12px 0;
+}
+.wp-actions textarea {
+  width: 100%;
+  min-height: 70px;
+  resize: vertical;
+  user-select: text;
+}
+.wp-actions button,
+.wp-detail .wp-use button,
+.wp-detail .wp-text-note button {
+  background: var(--aw-input);
+  color: var(--aw-accent);
+}
+.wp-detail details {
+  margin: 8px 0;
+  cursor: default;
+  user-select: text;
+}
+.wp-detail summary {
+  list-style: none;
+  cursor: pointer;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wp-detail summary::before {
+  content: "›";
+  margin-right: 6px;
+  display: inline-block;
+  font-weight: 500;
+}
+.wp-detail details[open] > summary::before {
+  transform: rotate(90deg);
+}
+.wp-detail dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 3px 12px;
+  margin: 7px 0;
+  font-size: 12px;
+}
+.wp-detail :is(dt, .wp-filename) {
+  color: var(--aw-muted);
+}
+.wp-detail dd {
+  margin: 0;
+}
+.wp-detail .wp-source div {
+  margin-top: 7px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.wp-detail .wp-groups {
+  margin: 8px 0;
+  gap: 4px;
+}
+.wp-detail .wp-groups button {
+  color: var(--aw-accent);
+  font-size: 12px;
+  background: var(--aw-input);
+  padding: 3px 7px;
+}
+.wp-detail .wp-groups .wp-manage {
+  background: transparent;
+  padding-left: 0;
+}
+.wp-detail p {
+  margin: 5px 0 8px;
+}
+.wp-detail .wp-pending {
+  color: var(--aw-warn);
+  font-size: 12px;
+}
+.wp-detail .wp-abstract p,
+.wp-detail .wp-text-note p {
+  white-space: pre-wrap;
+  line-height: 1.75;
+  user-select: text;
+}
+.wp-detail :is(.wp-ask, .wp-marks) {
+  border-top: 1px solid var(--aw-line);
+  padding-top: 8px;
+}
+.wp-detail :is(.wp-ask, .wp-marks) summary {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--aw-accent);
+}
+.wp-ask .wp-actions {
+  margin: 6px 0;
+}
+.wp-marks button {
+  width: 100%;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+.wp-marks button span {
+  flex: 1;
+  min-width: 0;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.wp-marks button small {
+  display: block;
+}
+.wp-detail h3 {
+  font-size: 14px;
+  margin: 15px 0 4px;
+  color: var(--aw-ink);
+}
+.wp-use,
+.wp-text-note {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--aw-line);
+}
+.wp-use strong {
+  font-weight: 500;
+  color: var(--aw-muted);
+  font-size: 12px;
+}
+.wp-use p {
+  font-size: 14px;
+  line-height: 1.75;
+}
+.wp-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  margin-top: 6px;
+}
+.wp-links button {
+  color: var(--aw-accent);
+  padding-inline: 0;
+}
+.wp-links svg {
+  width: 12px;
+}
+.wp-dialog {
+  position: fixed;
+  box-sizing: border-box;
+  width: min(420px, 92vw);
+  padding: 0;
+  max-height: 82vh;
+  background: var(--aw-panel);
+  color: var(--aw-body);
+  border: 1px solid var(--aw-line);
+  border-radius: 12px;
+  box-shadow: 0 15px 50px var(--aw-shadow);
+}
+.wp-dialog::backdrop {
+  background: var(--aw-scrim);
+}
+.wp-dialog-inner {
+  padding: 14px;
+}
+.wp-dialog-title {
+  justify-content: space-between;
+  font-size: 14px;
+}
+.wp-dialog-inner form {
+  display: grid;
+  gap: 14px;
+  margin-top: 10px;
+}
+.wp-dialog-inner label {
+  display: grid;
+  gap: 4px;
+}
+.wp-dialog-inner input {
+  width: 100%;
+}
+.wp-dialog-inner [role="alert"] {
+  color: var(--aw-error);
+}
+.wp-members {
+  max-height: 43vh;
+  padding: 6px 0;
+}
+.wp-members button {
+  width: 100%;
+  justify-content: space-between;
+}
+.wp-members button[aria-pressed="true"] {
+  color: var(--aw-accent);
+  background: var(--aw-tint);
+}
+.wp-members button span {
+  flex: 1;
+}
+@container papers (max-width:650px) {
+  .wp-content {
+    display: flex;
+  }
+  .wp-content :is(.wp-list, .wp-detail) {
+    flex: 1;
+    border: 0;
+  }
+  .wp-papers[data-focus="true"] .wp-list,
+  .wp-papers[data-focus="false"] .wp-detail {
+    display: none;
+  }
+  .wp-detail .wp-back {
+    display: flex;
+    color: var(--aw-accent);
+    padding-left: 0;
+    margin-bottom: 6px;
+  }
+  .wp-detail {
+    padding: 10px 13px 24px;
+  }
+  .wp-item strong {
+    -webkit-line-clamp: 4;
+  }
+}
+@container papers (max-width:534px) {
+  .wp-head .wp-search {
+    order: 5;
+    flex-basis: 100%;
+  }
+  .wp-head .wp-filter {
+    margin-left: auto;
+  }
+  .wp-head .wp-filter span {
+    display: none;
+  }
+  .wp-head .wp-tabs button {
+    font-size: 12px;
+  }
+  .wp-papers .wp-head,
+  .wp-papers .wp-filters {
+    gap: 4px;
+    padding: 5px 7px;
+  }
+}
+@container papers (max-width:326px) {
+  .wp-head .wp-tabs button {
+    padding-inline: 5px;
+  }
+  .wp-head small {
+    display: none;
+  }
+  .wp-papers .wp-filter,
+  .wp-papers .wp-toggle {
+    padding-inline: 3px;
+  }
+  .wp-detail .wp-actions button {
+    font-size: 12px;
+  }
+}
+.wp-pdf {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  flex: 1;
+}
+.wp-pdf .wp-tools,
+.wp-tools form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.wp-pdf .wp-tools {
+  padding: 7px;
+  border-bottom: 1px solid var(--aw-line);
+}
+.wp-tools .wp-cite {
+  flex: 1 1 110px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  display: block;
+}
+.wp-tools input {
+  width: 54px;
+}
+.wp-pdf .wp-sheet {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px;
+  background: var(--aw-bg);
+}
+.wp-pdf .wp-sheet img {
+  display: block;
+  margin: auto;
+  max-width: none;
+  box-shadow: 0 3px 10px var(--aw-shadow);
+}
+.wp-dialog.wp-metadata-dialog {
+  width: min(590px, 92vw);
+  max-height: 90vh;
+  overflow: hidden;
+}
+.wp-metadata-dialog .wp-dialog-inner {
+  display: flex;
+  flex-direction: column;
+  max-height: 89vh;
+}
+.wp-metadata-dialog .wp-dialog-inner form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 10px;
+}
+.wp-meta-fields {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 10px;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 4px 5px;
+}
+.wp-meta-fields label {
+  min-width: 0;
+  grid-column: 1/-1;
+}
+.wp-meta-fields
+  label:is(
+    .wp-meta-year,
+    .wp-meta-publication,
+    .wp-meta-doi,
+    .wp-meta-issn,
+    .wp-meta-type,
+    .wp-meta-isbn
+  ) {
+  grid-column: auto;
+}
+.wp-meta-fields textarea {
+  resize: vertical;
+}
+.wp-meta-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.wp-meta-footer label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.wp-meta-footer input[type="checkbox"] {
+  width: 16px;
+}
+.wp-meta-footer button {
+  margin-left: auto;
+}
+@media (max-width: 410px) {
+  .wp-meta-fields {
+    display: flex;
+    flex-direction: column;
+  }
+}
+@container papers (max-width:276px) {
+  .wp-head .wp-toggle,
+  .wp-head .wp-filter,
+  .wp-head [aria-label="添加 PDF"] {
+    padding: 4px;
+  }
+  .wp-head .wp-tabs button {
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+}

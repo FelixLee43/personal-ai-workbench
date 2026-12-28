@@ -1,0 +1,84 @@
+.aw-shell .cs-input {
+  margin: 14px 0 14px auto;
+  width: fit-content;
+  max-width: 92%;
+  color: var(--aw-ink);
+  background: var(--aw-hover);
+  border-radius: 15px 15px 3px 15px;
+  padding: 9px 13px;
+  white-space: pre-wrap;
+  user-select: text;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.aw-shell .cs-input details {
+  font-size: 12px;
+  max-height: 10em;
+  overflow: auto;
+  margin-top: 5px;
+}
+.aw-shell .cs-ops {
+  font-size: 12px;
+  color: var(--aw-muted);
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.aw-shell .cs-ops summary,
+.aw-shell .cs-input summary {
+  cursor: pointer;
+  color: var(--aw-muted);
+}
+.cs-ops [data-state="failed"],
+.cs-ops summary span {
+  color: var(--aw-error);
+}
+.cs-ops > :not(summary) {
+  margin: 4px 0 4px 10px;
+}
+.aw-shell .cs-ops pre {
+  white-space: pre-wrap;
+  font:
+    12px/1.55 Consolas,
+    monospace;
+  max-height: 14em;
+  overflow: auto;
+  background: var(--aw-hover);
+  padding: 7px;
+}
+.aw-shell .cs-reply {
+  user-select: text;
+  overflow-wrap: anywhere;
+}
+.aw-shell .cs-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--aw-muted);
+  font-size: 12px;
+  margin: 5px 0 12px -4px;
+}
+.aw-shell .cs-actions button {
+  padding: 5px;
+  border: 0;
+  border-radius: 6px;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+}
+.aw-shell .cs-actions button:hover,
+.aw-shell .cs-actions .cs-extra {
+  color: var(--aw-ink);
+  background: var(--aw-hover);
+}
+.aw-shell .cs-actions svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.65;
+}
+.aw-shell .cs-actions time {
+  margin-left: 6px;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,110 @@
+.aw-md .md-link[data-paper] {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--aw-line);
+  background: var(--aw-tint);
+  color: var(--aw-accent);
+  border-radius: 6px;
+  font-size: 0.93em;
+  padding: 2px 8px;
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}
+.wp-translation,
+.wp-output,
+.rw-peer-menu {
+  border: 1px solid var(--aw-line, #90a5ae);
+  color: var(--aw-ink, CanvasText);
+  background: var(--aw-panel, Canvas);
+  padding: 12px;
+  border-radius: 10px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  line-height: 1.62;
+  white-space: pre-wrap;
+  user-select: text;
+}
+.pr-reader {
+  position: relative;
+}
+.wp-query-hint {
+  padding: 4px 12px;
+  color: var(--aw-muted);
+  font-size: 12px;
+}
+.wp-translation {
+  position: absolute;
+  right: 14px;
+  top: 58px;
+  z-index: 18;
+  width: min(370px, 95%);
+  max-height: 70%;
+  font-size: 14px;
+  box-shadow: 0 6px 32px #0018282f;
+}
+.wp-translation header,
+.wp-output header {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+}
+.wp-ref-tools {
+  margin-block: 10px;
+}
+.wp-output {
+  margin-top: 6px;
+  max-height: min(45vh, 420px);
+}
+.wp-related {
+  padding: 7px 0;
+  border-top: 1px solid #8193a350;
+}
+.wp-related small:last-child {
+  display: block;
+}
+.rw-peer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+}
+.rw-peer-menu {
+  position: absolute;
+  display: grid;
+  min-width: 190px;
+  max-height: 200px;
+  padding: 5px;
+  box-shadow: 0 6px 28px #0018242a;
+}
+.rw-peer-menu button {
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  border: 0;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.rw-peer-menu button:hover {
+  background: #6da9a52f;
+}
+.wa-preview img {
+  width: 100%;
+  max-height: 43vh;
+  object-fit: contain;
+  display: block;
+}
+.rw-latest {
+  position: sticky;
+  bottom: 5px;
+  left: 50%;
+  display: block;
+  margin: 0 auto;
+  padding: 6px 12px;
+  border-radius: 18px;
+  background: var(--aw-panel, Canvas);
+  color: inherit;
+  border: 1px solid #8696a583;
+  cursor: pointer;
+  z-index: 2;
+}
