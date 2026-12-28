@@ -1,5 +1,23 @@
 # 把科研工作台用在自己的项目上
 
+## 在这个 fork 中启动本机试读
+
+使用 Node.js 24 和 npm，在仓库根目录执行以下命令。前两条安装命令只需在首次使用或锁文件更新后运行。
+
+```powershell
+npm --prefix apps/desktop ci
+npm --prefix apps/desktop/research/pdf ci
+node apps/desktop/research/preview.mjs
+```
+
+打开 [本机试读](http://127.0.0.1:5173/)，点击研究列表中的「问题甲」。在正文段落旁点「＋」写批注，通过「本篇相关资产」打开 A0016 的技术正文。按 Ctrl+C 停止服务。
+
+试读沿用原工作台界面，使用[虚构数据](apps/desktop/research/sample/)和[本地适配器](apps/desktop/research/adapters/)。它只读取示例目录，不使用 `RESEARCH_HOME`，不连接 Codex、个人文献库或桌面宿主。对话为模拟。批注和面板按资料版本保存在当前浏览器，切换端口、浏览器或示例版本后不会自动迁移。请勿将个人资料放入公开的示例目录。
+
+在另一个终端执行 `node apps/desktop/research/preview.test.mjs`，可使用本机 Edge 的独立测试会话验证阅读、批注、便笺、搜索和恢复。执行 `npm --prefix apps/desktop run build` 可检查类型并生成试读静态文件。原 Windows 安装流程仍需单独的宿主和正式资料适配。
+
+## 上游项目说明
+
 这是一套个人工作台的实现参考。它把研究资料、对话和阅读位置分开维护，同一个问题可以同时出现在几条研究线上。你可以先选自己需要的部分，沿用自己的资料目录和命名。
 
 **准备搭自己的工作台？** 把[使用说明](docs/使用说明.md)交给能读写你本地文件的 AI。它可以先盘点现有目录，在独立目录验证一篇示例研究，再把你的资料接进来。文档中有可直接复制的任务说明。

@@ -1,5 +1,5 @@
 import { build } from "esbuild"
-import { spawnSync } from "node:child_process"
+import { spawn, spawnSync } from "node:child_process"
 import { createHash } from "node:crypto"
 import { randomUUID } from "node:crypto"
 import {
@@ -23,9 +23,9 @@ import { pdfResources } from "./pdf/resources.mjs"
 const ui = join(work, "ui")
 export const executable = join(desktop, "src-tauri/target/debug/examples/research_window.exe")
 
-export async function bundle() {
+export async function bundle(sample) {
   const { outputFiles } = await build({
-    ...buildOptions(),
+    ...buildOptions(!!sample),
     entryPoints: ["research/app.jsx"],
     platform: "browser",
     format: "iife",
@@ -33,7 +33,10 @@ export async function bundle() {
     outfile: join(ui, "workbench.js"),
     loader: { ".woff": "dataurl", ".woff2": "dataurl", ".ttf": "dataurl" },
     minify: true,
-    define: { "process.env.NODE_ENV": '"production"' },
+    define: {
+      "process.env.NODE_ENV": '"production"',
+      __WORKBENCH_SAMPLE__: JSON.stringify(sample ?? null),
+    },
   })
   return new Map([
     ["index.html", readFileSync(join(import.meta.dirname, "index.html"))],

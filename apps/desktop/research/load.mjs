@@ -76,22 +76,23 @@ function boundary() {
   return { state, bytes, receipt, papers }
 }
 
-export function buildOptions() {
+export function buildOptions(preview = false) {
+  const adapters = preview ? join(desktop, "research/adapters") : support
   for (const name of ["load.mjs", "enrich.mjs", "reading.jsx", "joint.css"]) {
-    requireState(canonical(join(support, name)), "工作台适配文件位置已变 " + name)
+    requireState(canonical(join(adapters, name)), "工作台适配文件位置已变 " + name)
   }
   return {
     absWorkingDir: desktop,
     bundle: true,
     write: false,
     nodePaths: [join(desktop, "node_modules")],
-    alias: { installed: support.replaceAll("\\", "/") },
+    alias: { installed: adapters.replaceAll("\\", "/") },
   }
 }
-async function modules() {
+export async function modules(preview = false) {
   const { build } = await import("esbuild")
   const { outputFiles } = await build({
-    ...buildOptions(),
+    ...buildOptions(preview),
     platform: "node",
     format: "cjs",
     entryPoints: ["research/readers.mjs"],

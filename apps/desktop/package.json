@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc --noEmit && vite build",
-    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && node research/preview.mjs --build",
+    "dev": "node research/preview.mjs",
     "desktop": "npm run build && cargo build --manifest-path src-tauri/Cargo.toml --locked"
   },
   "dependencies": {

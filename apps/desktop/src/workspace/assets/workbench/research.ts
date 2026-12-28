@@ -9,7 +9,7 @@ import { makeArticle } from "../../study/article"
 import { timeline } from "../../study/timeline/graph"
 import { initial } from "../../study/timeline/state"
 import type { Article, ReadingSession, ReadingPosition } from "../../study/contracts"
-import { tab, uid, type Group, type Tree } from "../../shell/layout"
+import { card, tab, uid, type Group, type Tree } from "../../shell/layout"
 import type { Edition } from "../../study/pilotData"
 
 const role = "local-discussion"
@@ -53,7 +53,7 @@ export async function researchEdition(sources: Sources): Promise<Edition> {
   return { data, book: { datasetId: data.id, version: data.version, articles } }
 }
 
-export function localOptions(data: ResearchData) {
+export function localOptions(data: ResearchData, preview = false) {
   const role = data.roles[0].id
   const group = (view: View, pin = false): Group => {
     const t = tab(view, pin)
@@ -67,13 +67,17 @@ export function localOptions(data: ResearchData) {
     b,
   })
   const arrangement: NonNullable<ReadingSession["arrange"]> = (seed) => {
-    const board = { ...seed.boards.list[0], name: "研究讨论", nodeIds: [], cards: [] }
     const model = timeline(data)
+    const first = preview && model.c.byEvent.values().next().value
+    const cards = first ? [card(model.c.eventClip(first), 16, 16)] : []
+    const board = { ...seed.boards.list[0], name: "研究讨论", nodeIds: [], cards }
     const overview = group({ kind: "timeline" })
     overview.tabs[0].state = {
       current: {
         ...initial(model, null),
-        folded: model.groups.filter((g) => g.steps.length > 1).map((g) => g.id),
+        ...(preview
+          ? { folded: [], compact: [] }
+          : { folded: model.groups.filter((g) => g.steps.length > 1).map((g) => g.id) }),
       },
       undo: [],
       before: null,

@@ -54,7 +54,12 @@ async function researchRequest(action, id) {
   }
   return response.value
 }
-const close = () => invoke("research_close", { report: null })
+const sample = typeof __WORKBENCH_SAMPLE__ === "undefined" ? null : __WORKBENCH_SAMPLE__
+function close() {
+  if (!sample) return invoke("research_close", { report: null })
+  window.dispatchEvent(new Event("pagehide"))
+  root.render(<main className="research-error">试读已关闭。<a href="./">重新打开</a></main>)
+}
 
 let checking = false
 const runtime = {}
@@ -207,6 +212,7 @@ async function open(input, updating = false) {
       raw.resident ? importButton(researchRequest) : null,
     )
   const paperTarget = (clip) => {
+    if (!data.papers) return
     const [key, page] = clip.sourceId.slice(6).split("@")
     const { library, aliases, pdfs } = data.papers
     const old = aliases && Object.hasOwn(aliases, key)
@@ -331,7 +337,7 @@ async function open(input, updating = false) {
   }
   runtime.generation = raw.generation ?? 0
   window.researchHeader = installBar(data, study)
-  const options = localOptions(study.data)
+  const options = localOptions(study.data, !!sample)
   root.render(
     <>
       <main className="research-window">
@@ -365,7 +371,7 @@ async function open(input, updating = false) {
   }
   if (raw.resident && !updating) await invoke("research_ready")
 }
-open().catch((e) => {
+open(sample ? { data: sample, project: false } : undefined).catch((e) => {
   const message = String(e.message ?? e).slice(0, 220)
   root.render(
     <main role="alert" className="research-error">

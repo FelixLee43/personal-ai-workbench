@@ -1,0 +1,39 @@
+.joint-packs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: #50636e;
+}
+.asset-panel .joint-packs button,
+.asset-panel .joint-primary {
+  padding: 4px 9px;
+  border-radius: 5px;
+  border: 1px solid #c9dfdc;
+  background: #eff8f6;
+  color: #17695e;
+  cursor: pointer;
+}
+.asset-panel .joint-packs button:hover,
+.asset-panel .joint-primary:hover {
+  background: #def1ec;
+}
+.joint-reading {
+  margin-block: 10px;
+}
+.joint-scroll {
+  max-height: 50vh;
+  overflow: auto;
+  padding: 8px 12px;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.75;
+  border-left: 2px solid #81b6ad;
+  overflow-wrap: anywhere;
+}
+.joint-scroll h2,
+.joint-scroll h3 {
+  font-size: 1em;
+}

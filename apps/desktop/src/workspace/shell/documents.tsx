@@ -237,9 +237,11 @@ export function useDirectory(
     !!base && (base.value.boards !== content.boards || base.value.layout.clusterMarks !== marks)
   useEffect(() => {
     if (!edited || review || problem || saving || compare || reading) return
-    const timer = window.setTimeout(() => void flush(), window.researchDesk ? 450 : 1800)
+    // Local browser previews have no native close guard before a page reload.
+    const delay = window.researchDesk ? 450 : views && !isTauri() ? 250 : 1800
+    const timer = window.setTimeout(() => void flush(), delay)
     return () => clearTimeout(timer)
-  }, [content.boards, marks, edited, review, problem, saving, compare, reading, base, flush])
+  }, [content.boards, marks, edited, review, problem, saving, compare, reading, base, flush, views])
   async function read() {
     if (pending.current || reading) return
     setReading(true)
