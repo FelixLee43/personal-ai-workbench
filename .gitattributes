@@ -1,0 +1,2 @@
+# Preview identities include the exact UTF-8 bytes of the Markdown sources.
+apps/desktop/research/sample/**/*.md text eol=lf
