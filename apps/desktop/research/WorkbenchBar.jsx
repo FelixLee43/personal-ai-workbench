@@ -11,6 +11,7 @@ import {
   PanelTopOpen,
   LayoutGrid,
 } from "lucide-react"
+import { LocalControls } from "./LocalControls"
 import { labels } from "./ModelPicker"
 import "./workbench-bar.css"
 
@@ -273,7 +274,9 @@ function Settings({ data, study, close, restore, back }) {
             <>
               <h2>资料与版本</h2>
               <p>
-                科研工作台 {desk?.version || "· 本机试读"}
+                {window.localWorkbench
+                  ? "个人工作台 · 本机"
+                  : "科研工作台 " + (desk?.version || "· 本机试读")}
                 <br />
                 正文 {stats.studyEdition.slice(0, 10)}　资产 {stats.assetEdition.slice(0, 10)}
               </p>
@@ -283,14 +286,18 @@ function Settings({ data, study, close, restore, back }) {
                   立即检查更新
                 </button>
               )}
-              <p>保存后自动同步到所有窗口。若文件尚未写完，将保留可读内容。</p>
+              {desk && <p>保存后自动同步到所有窗口。若文件尚未写完，将保留可读内容。</p>}
               <h2>来源</h2>
               <p>
                 {[data.sources.root, data.locations?.assets, data.locations?.library]
                   .filter(Boolean)
                   .join("\n")}
               </p>
-              <p>面板和团队草稿跨窗共享。关闭所有窗口后清空未发草稿，临时对话随所属窗口结束。</p>
+              {desk ? (
+                <p>面板和团队草稿跨窗共享。关闭所有窗口后清空未发草稿，临时对话随所属窗口结束。</p>
+              ) : (
+                <p>面板与正文批注保存在当前浏览器。刷新后临时对话及未发送的草稿会清空。</p>
+              )}
             </>
           )}
         </section>
@@ -306,8 +313,8 @@ function Settings({ data, study, close, restore, back }) {
     </dialog>
   )
 }
-export function installBar(data, study) {
-  return function Bar({ find, restore, back, closed, reopen }) {
+export function installBar(data, study, create) {
+  return function Bar({ browse, flush, find, restore, back, closed, reopen }) {
     const desk = window.researchDesk
     const [opened, set] = useState(false)
     const [error, note] = useState(data.pendingSources ? "正文已更新，部分关联待核" : "")
@@ -338,7 +345,7 @@ export function installBar(data, study) {
     return (
       <>
         <b>
-          {desk ? "科研工作台" : "科研试读"}
+          {create ? "个人工作台" : desk ? "科研工作台" : "科研试读"}
           {desk && <small title="窗口编号"> {desk.slot}</small>}
         </b>
         <button
@@ -352,6 +359,7 @@ export function installBar(data, study) {
           <kbd>Ctrl P</kbd>
         </button>
         <div className="wb-tools">
+          {create && <LocalControls {...{ browse, flush, create, data, study }} />}
           {closed && (
             <button title="恢复标签 (Ctrl+Shift+T)" aria-label="恢复标签" onClick={reopen}>
               <RotateCcw size={16} />

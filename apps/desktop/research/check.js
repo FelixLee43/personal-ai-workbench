@@ -30,7 +30,7 @@ export async function checkWindow(stage, counts, project = false) {
     const side=query(".aw-side-toggle")
     const hidden=side.getAttribute("aria-expanded")==="false"
     if(hidden) side.click()
-    ;(await poll(()=>query('[aria-label="打开科研资产"]'),"资产入口")).click()
+    ;(await poll(()=>query('[aria-label="打开科研资产"],[aria-label="打开资料与方法"]'),"资产入口")).click()
     if(hidden)side.click()
     set(await poll(() => query('.asset-panel input[type="search"]'), "资产面板"), "A0016")
     const hit = await poll(() => query(".ap-hit"), "命中")

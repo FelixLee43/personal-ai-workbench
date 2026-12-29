@@ -15,11 +15,36 @@ export function importButton(request) {
     const input = useRef(null)
     const [progress, set] = useState("")
     const [notice, report] = useState("")
-    async function add(file) {
-      if (!file || progress) return
-      let task, ticket
+    async function importBatch(files) {
+      if (!files.length || progress) return
       report("")
-      set("核对文件")
+      const failed = []
+      let existing = 0,
+        added = 0
+      for (const [i, file] of files.entries()) {
+        try {
+          if (file.size > 256 * 1024 * 1024) throw Error("文件超过 256 MiB")
+          const result = await add(file, files.length > 1 ? i + 1 + "/" + files.length + " · " : "")
+          if (result.existing) existing++
+          else added++
+        } catch (e) {
+          failed.push(file.name + " · " + (e.message || "无法读取该 PDF"))
+        }
+      }
+      set("")
+      report(
+        files.length === 1
+          ? failed[0] ||
+              (existing ? "这份原文已在库内，已定位。" : "已放入待核题录，可继续补充书目信息。")
+          : [
+              "新增 " + added + " 份，重复 " + existing + " 份，失败 " + failed.length + " 份",
+              ...failed.slice(0, 3),
+            ].join(" · "),
+      )
+    }
+    async function add(file, prefix) {
+      let task, ticket
+      set(prefix + "核对文件")
       try {
         const bytes = new Uint8Array(await file.arrayBuffer())
         const sha256 = Array.from(
@@ -41,7 +66,7 @@ export function importButton(request) {
         ticket = receipt.ticket
         const step = 1536 * 1024
         for (let offset = 0; offset < file.size; offset += step) {
-          set("添加 " + Math.floor((offset / file.size) * 100) + "%")
+          set(prefix + "添加 " + Math.floor((offset / file.size) * 100) + "%")
           const part = new Uint8Array(await file.slice(offset, offset + step).arrayBuffer())
           await request({ kind: "library_import_chunk", ticket, offset, content: encode(part) })
         }
@@ -55,15 +80,12 @@ export function importButton(request) {
         if (!entry.existing)
           window.dispatchEvent(new CustomEvent("wb:library-added", { detail: entry }))
         onImported?.(entry)
-        report(
-          entry.existing ? "这份原文已在库内，已定位。" : "已放入待核题录，可继续补充书目信息。",
-        )
+        return entry
       } catch (e) {
-        report(e.message || "无法读取该 PDF，请确认文件可打开。")
         if (ticket) await request({ kind: "library_import_cancel", ticket }).catch(() => {})
+        throw e
       } finally {
         if (task) await task.destroy().catch(() => {})
-        set("")
       }
     }
     return (
@@ -81,19 +103,23 @@ export function importButton(request) {
               {progress}
             </>
           ) : (
-            <Plus />
+            <>
+              <Plus />
+              导入 PDF
+            </>
           )}
         </button>
         <input
           ref={input}
           type="file"
+          multiple
           hidden
           accept=".pdf,application/pdf"
           aria-label="选择本地 PDF"
           onChange={(e) => {
-            const file = e.target.files?.[0]
+            const files = Array.from(e.target.files ?? [])
             e.target.value = ""
-            void add(file)
+            void importBatch(files)
           }}
         />
         {notice && (

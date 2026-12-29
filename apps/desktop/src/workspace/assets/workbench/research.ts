@@ -89,7 +89,16 @@ export function localOptions(data: ResearchData, preview = false) {
     const root = split("x", 0.26, group({ kind: "chat", roleId: role }, true), right)
     return {
       boards: { list: [board] },
-      layout: { root, collection: true, max: null, sidebar: { open: false, width: 232 } },
+      layout: {
+        root,
+        collection: true,
+        max: null,
+        sidebar: {
+          open:
+            typeof window !== "undefined" && !!window.localWorkbench && window.innerWidth >= 1240,
+          width: 210,
+        },
+      },
     }
   }
   const access = (

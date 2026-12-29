@@ -207,9 +207,11 @@ export function Sidebar({
   const panels = boards.list.filter(
     (b) => matches(b.name) || b.nodeIds?.some((id) => found.has(id)),
   )
-  const views = graphKinds.filter((kind) => matches(graphTitles[kind]))
-  const showAssets = hasAssets && matches("科研资产")
-  const showPapers = hasPapers && (matches("论文列表") || matches("文献库"))
+  const views = graphKinds.filter(
+    (kind) => matches(graphTitles[kind]) || (kind === "tree" && matches("项目列表")),
+  )
+  const showAssets = hasAssets && (matches("科研资产") || matches("资料与方法"))
+  const showPapers = hasPapers && (matches("资产") || matches("论文列表") || matches("文献库"))
   return (
     <aside className="aw-side" style={{ width }} aria-label="工作区侧栏">
       {controls.menu}
@@ -228,7 +230,7 @@ export function Sidebar({
           onKeyDown={(e) => {
             if (e.key === "Escape") search("")
           }}
-          placeholder="查找研究、面板或对话"
+          placeholder="查找项目、面板或对话"
         />
         {filter && (
           <button aria-label="清除筛选" onClick={() => search("")}>
@@ -264,10 +266,25 @@ export function Sidebar({
             ))}
           </Section>
         )}
-        {(!!views.length || showAssets || showPapers) && (
-          <Section title="研究视图">
-            {views.map((kind) => entry({ kind }, graphTitles[kind], graphIcons[kind]))}
-            {showAssets && entry({ kind: "assets" }, "科研资产", <LibraryBig />)}
+        {!!views.length && (
+          <Section title={window.localWorkbench ? "项目视图" : "研究视图"}>
+            {views.map((kind) =>
+              entry(
+                { kind },
+                window.localWorkbench && kind === "tree" ? "项目列表" : graphTitles[kind],
+                graphIcons[kind],
+              ),
+            )}
+          </Section>
+        )}
+        {(showAssets || showPapers) && (
+          <Section title="资产">
+            {showAssets &&
+              entry(
+                { kind: "assets" },
+                window.localWorkbench ? "资料与方法" : "科研资产",
+                <LibraryBig />,
+              )}
             {showPapers && entry({ kind: "papers" }, "文献库", <FileText />)}
           </Section>
         )}
@@ -283,7 +300,7 @@ export function Sidebar({
           </Section>
         )}
         {!!research.length && (
-          <Section title="研究目录">
+          <Section title={window.localWorkbench ? "项目目录" : "研究目录"}>
             {research.map((item) => (
               <NodeRow
                 key={(query ? "result:" : "root:") + item.node.id}

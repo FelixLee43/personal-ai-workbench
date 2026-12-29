@@ -25,6 +25,24 @@ import { importButton } from "./ImportPdf"
 
 const root = createRoot(document.getElementById("root"))
 async function researchRequest(action, id) {
+  if (sample?.local) {
+    const res = await fetch("/api", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Workbench": "local" },
+      body: JSON.stringify(action),
+    })
+    if (res.ok && action.kind === "library_pdf") {
+      return {
+        bytes: new Uint8Array(await res.arrayBuffer()),
+        sha256: res.headers.get("X-Content-SHA256"),
+      }
+    }
+    const result = await res.json()
+    if (!res.ok || result.error) throw Error(result.error || "本地服务未响应")
+    if (action.kind === "library_metadata")
+      window.dispatchEvent(new CustomEvent("wb:metadata", { detail: result.value }))
+    return result.value
+  }
   const response = JSON.parse(
     await invoke("project_request", { body: JSON.stringify({ action, id }) }),
   )
@@ -58,7 +76,11 @@ const sample = typeof __WORKBENCH_SAMPLE__ === "undefined" ? null : __WORKBENCH_
 function close() {
   if (!sample) return invoke("research_close", { report: null })
   window.dispatchEvent(new Event("pagehide"))
-  root.render(<main className="research-error">试读已关闭。<a href="./">重新打开</a></main>)
+  root.render(
+    <main className="research-error">
+      工作台已关闭。<a href="./">重新打开</a>
+    </main>,
+  )
 }
 
 let checking = false
@@ -110,6 +132,15 @@ async function open(input, updating = false) {
       startup: raw.startup,
     }
   const study = await researchEdition(data.sources)
+  if (sample?.local) {
+    window.localWorkbench = { request: researchRequest, created: input.created }
+    study.data.roles.push({
+      id: "local-codex",
+      name: "Codex · 临时对话",
+      projectId: null,
+      access: "mock",
+    })
+  }
   if (study.book.version !== data.source.version || study.book.datasetId !== data.source.datasetId)
     throw Error("正文与资产关联版本不同")
   const extensions = {
@@ -176,6 +207,10 @@ async function open(input, updating = false) {
     }
   }
   if (data.papers?.library) {
+    if (sample?.local)
+      data.papers.projects = study.data.nodes
+        .filter((n) => data.localIds.includes(n.id))
+        .map((n) => ({ id: n.id, title: n.title }))
     if (raw.resident)
       Object.assign(window.researchDesk, paperLinks(data.papers, researchRequest), {
         citations: nativeCitations,
@@ -207,9 +242,9 @@ async function open(input, updating = false) {
     paperPanel(
       data.papers,
       assets.value.catalog,
-      raw.resident ? researchRequest : null,
+      raw.resident || sample?.local ? researchRequest : null,
       reference,
-      raw.resident ? importButton(researchRequest) : null,
+      raw.resident || sample?.local ? importButton(researchRequest) : null,
     )
   const paperTarget = (clip) => {
     if (!data.papers) return
@@ -336,7 +371,16 @@ async function open(input, updating = false) {
     study.data.initial.roleId = liveRole
   }
   runtime.generation = raw.generation ?? 0
-  window.researchHeader = installBar(data, study)
+  window.researchHeader = installBar(
+    data,
+    study,
+    sample?.local
+      ? async (fields) => {
+          const result = await researchRequest({ kind: "project_create", ...fields })
+          await open({ data: result.data, created: result.id }, true)
+        }
+      : undefined,
+  )
   const options = localOptions(study.data, !!sample)
   root.render(
     <>
@@ -347,8 +391,12 @@ async function open(input, updating = false) {
           live={live}
           assets={{ ...assets.value, reference, Papers, paperTarget }}
           {...options}
-          trialId={(project ? "project-" : "desktop-") + data.editionId}
-          stableProfile={!!raw.resident}
+          trialId={
+            sample?.local
+              ? "project-personal"
+              : (project ? "project-" : "desktop-") + data.editionId
+          }
+          stableProfile={!!raw.resident || !!sample?.local}
           previousEdition={raw.previousEdition}
           close={close}
         />
@@ -371,7 +419,11 @@ async function open(input, updating = false) {
   }
   if (raw.resident && !updating) await invoke("research_ready")
 }
-open(sample ? { data: sample, project: false } : undefined).catch((e) => {
+async function start() {
+  if (sample?.local) return open({ data: await researchRequest({ kind: "local_open" }) })
+  return open(sample ? { data: sample, project: false } : undefined)
+}
+start().catch((e) => {
   const message = String(e.message ?? e).slice(0, 220)
   root.render(
     <main role="alert" className="research-error">

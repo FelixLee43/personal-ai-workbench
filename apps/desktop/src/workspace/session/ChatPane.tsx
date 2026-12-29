@@ -30,6 +30,7 @@ function Pane({
   useSyncExternalStore(state.subscribe, state.snapshot)
   const chat = state.chat(roleId)
   const role = state.writable(roleId)
+  const localCodex = !!window.localWorkbench && roleId === "local-codex"
   const trial = role?.access === "temporary" ? state.temporary : undefined
   const live = role?.access === "study" ? state.live : undefined
   const name = data.roles.find((r) => r.id === roleId)?.name ?? roleId
@@ -38,10 +39,10 @@ function Pane({
   const [selection, select] = useState<Clip>()
   const context = useMemo(
     () =>
-      reading && (role?.access === "mock" || (live && reading.live === live))
+      reading && !localCodex && (role?.access === "mock" || (live && reading.live === live))
         ? prepareContext(reading, roleId)
         : undefined,
-    [reading, role?.access, roleId, live],
+    [reading, role?.access, roleId, live, localCodex],
   )
   function pick(box: HTMLElement, reply: Clip) {
     const s = window.getSelection()
@@ -91,7 +92,9 @@ function Pane({
               ? "真实 Codex · 临时"
               : trial
                 ? "真实模型"
-                : "本地模拟"}
+                : localCodex
+                  ? "Codex · 只读"
+                  : "本地模拟"}
         </span>
       </div>
       {live?.approval && (
@@ -177,7 +180,11 @@ function Pane({
                   ? "示例研究候选稿只读测试。点击发送调用真实模型，批注和已开放的板面按需查阅。关闭试读后临时对话结束。"
                   : trial
                     ? "只连接新建的空白对话。发送会调用真实 Codex，包含草稿和附入的文字。关闭标签不会结束测试。"
-                    : "拖入材料或写下问题，点击发送后开始模拟回复。关闭窗口后清空对话和草稿。"}
+                    : localCodex
+                      ? "点击发送后，Codex 会收到问题、所附文字和最近三轮对话。刷新后会话清空。"
+                      : window.localWorkbench
+                        ? "当前为本地模拟。要使用真实模型，请在上方对话菜单选择 Codex · 临时对话。"
+                        : "拖入材料或写下问题，点击发送后开始模拟回复。关闭窗口后清空对话和草稿。"}
             </p>
           </div>
         )}
@@ -243,7 +250,7 @@ function Pane({
                     }
                     onKeyUp={context && !running ? (e) => pick(e.currentTarget, reply) : undefined}
                   >
-                    {(trial || live) && !running ? (
+                    {(trial || live || localCodex) && !running ? (
                       <MarkdownBody
                         text={reply.text}
                         open={
@@ -387,7 +394,7 @@ function Pane({
                 ? "提交中"
                 : chat.busy
                   ? "回复中"
-                  : trial || live
+                  : trial || live || localCodex
                     ? "发送到 Codex"
                     : "发送"}
           </button>

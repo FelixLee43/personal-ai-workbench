@@ -340,6 +340,19 @@ export function Detail({
             </details>
           )}
 
+          {!!row.linked?.length && (
+            <section>
+              <h3>关联项目</h3>
+              <div className="wp-links">
+                {row.linked.map((p) => (
+                  <button key={p.id} onClick={() => port.open({ kind: "read", nodeId: p.id })}>
+                    {p.title}
+                    <ExternalLink />
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
           <Usage {...{ row, file, read, port }} />
         </>
       )}

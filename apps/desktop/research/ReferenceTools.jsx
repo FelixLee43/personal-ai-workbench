@@ -2,6 +2,14 @@ import { useState, useEffect, useRef } from "react"
 import "./references.css"
 
 export function lookup(input) {
+  if (window.localWorkbench) {
+    const service =
+      input.op === "translate"
+        ? "将所选文本发送给 Google 翻译"
+        : "将 DOI 或 ISSN 发送给公开文献索引"
+    if (!window.confirm(service + "，继续吗？")) return Promise.reject(Error("已取消查询"))
+    return window.localWorkbench.request({ kind: "desk_reference", ...input })
+  }
   if (!window.researchDesk) return Promise.reject(Error("请在安装版中使用文献工具"))
   return window.researchDesk.request({ kind: "desk_reference", ...input })
 }

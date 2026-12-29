@@ -33,6 +33,7 @@ export function drag(e, port, clip) {
 // Legacy IDs are only lookup keys. Missing attachments must never inherit another edition's page.
 export function prepare(index, catalog, reference) {
   const library = index.library
+  const localProjects = index.projects ?? []
   const alias = (id) => (Object.hasOwn(index.aliases ?? {}, id) ? index.aliases[id] : id)
   const files = new Map()
   const notes = new Map((library?.notes ?? []).map((n) => [n.id, n]))
@@ -61,6 +62,7 @@ export function prepare(index, catalog, reference) {
   for (const f of library?.files ?? Object.values(index.pdfs)) mapFile(f)
   function mapItem(item) {
     const uses = index.articles?.[item.id] ?? []
+    const linked = localProjects.filter((p) => item.projectIds?.includes(p.id))
     const leads = new Map()
     for (const u of uses)
       for (const s of index.topics[u.topic]?.candidates ?? []) leads.set(s.id, s.title)
@@ -100,6 +102,7 @@ export function prepare(index, catalog, reference) {
         ...tags,
         ...creators,
         ...ids,
+        ...linked.map((p) => p.title),
         ...versions.flatMap((f) => [f.file, f.id]),
         ...uses.flatMap((u) => [
           u.project,
@@ -124,6 +127,7 @@ export function prepare(index, catalog, reference) {
       versions,
       primary,
       uses,
+      linked,
       leads,
       terms,
       notes: itemNotes,
@@ -175,7 +179,7 @@ export function prepare(index, catalog, reference) {
     byId.set(item.id, row)
     return true
   }
-  return { library, alias, files, papers, byId, works, projects, cite, merge }
+  return { library, alias, files, papers, byId, works, projects, localProjects, cite, merge }
 }
 
 export function citation(row) {
@@ -259,7 +263,7 @@ export function organise(data, { collections, members }, annotations, recent) {
       reading: !!last,
       annotated: annotated > 0,
       notes: row.notes.length > 0,
-      links: row.uses.length > 0,
+      links: row.uses.length > 0 || row.linked.length > 0,
       waiting: row.status === "pending",
       missing: !row.versions.length,
       unfiled: !direct.length,
@@ -307,7 +311,9 @@ export function filterRows(data, grouped, view) {
   const matches = rows.filter(
     (r) =>
       (view.works ||
-        ((!view.project || r.uses.some((u) => u.project === view.project)) &&
+        ((!view.project ||
+          r.linked.some((p) => p.id === view.project) ||
+          r.uses.some((u) => u.project === view.project)) &&
           (!view.tag || r.tags.includes(view.tag)) &&
           (!view.type || view.type === r.type) &&
           (!view.collection || r.folders.has(view.collection)) &&

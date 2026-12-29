@@ -21,7 +21,7 @@ const lines = (value) =>
     .map((v) => v.trim())
     .filter(Boolean)
 
-export function Metadata({ item, store, close }) {
+export function Metadata({ item, store, close, projects = [] }) {
   const box = useRef(null)
   const pending = item.status === "pending"
   const title = pending ? "核对题录" : "编辑题录"
@@ -43,6 +43,7 @@ export function Metadata({ item, store, close }) {
         return [key, ["creators", "tags"].includes(key) ? lines(value) : value]
       }),
     )
+    if (projects.length) values.projectIds = form.getAll("projectIds")
     if (!values.title) {
       warn("请填写原文题名。")
       return
@@ -121,6 +122,22 @@ export function Metadata({ item, store, close }) {
               )
             })}
           </div>
+          {projects.length > 0 && (
+            <fieldset className="wp-projects">
+              <legend>关联项目</legend>
+              {projects.map((p) => (
+                <label key={p.id}>
+                  <input
+                    type="checkbox"
+                    name="projectIds"
+                    value={p.id}
+                    defaultChecked={item.projectIds?.includes(p.id)}
+                  />
+                  {p.title}
+                </label>
+              ))}
+            </fieldset>
+          )}
           {error && <p role="alert">{error}。当前输入仍保留。</p>}
           <div className="wp-meta-footer">
             {pending ? (

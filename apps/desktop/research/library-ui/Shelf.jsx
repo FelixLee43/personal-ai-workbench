@@ -25,7 +25,7 @@ export const scopes = [
   ["reading", "最近阅读", Clock3],
   ["annotated", "有批注", MessageSquareText],
   ["notes", "有笔记", NotebookPen],
-  ["links", "科研关联", BookOpen],
+  ["links", "项目关联", BookOpen],
   ["waiting", "待核题录", Inbox],
   ["missing", "未附全文", FileQuestion],
   ["unfiled", "未归类", Bookmark],

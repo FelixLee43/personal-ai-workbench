@@ -402,7 +402,7 @@ function WindowWorkspace(props: ShellProps & { views?: WindowViews }) {
     return last >= 0 ? last : props.study ? sources.length - 1 : 0
   })
   const source =
-    props.offlineViews && window.researchDesk
+    props.offlineViews && (window.researchDesk || window.localWorkbench)
       ? { ...sources[index], data: props.data }
       : sources[index]
   const [issues, report] = useState(props.readerPort?.diagnostics ?? [])
@@ -410,7 +410,7 @@ function WindowWorkspace(props: ShellProps & { views?: WindowViews }) {
     <DirectoryWorkspace
       key={JSON.stringify([
         source.list[0].key,
-        !window.researchDesk && source.data.reader && source.data.version,
+        !window.researchDesk && !window.localWorkbench && source.data.reader && source.data.version,
       ])}
       {...props}
       {...source}
@@ -586,6 +586,8 @@ function DirectoryWorkspace(
       const name = file && desk.title?.(file)
       if (name && (t?.state.page ?? view.revealId?.includes("@"))) return name
     }
+    if (window.localWorkbench && view.kind === "tree") return "项目列表"
+    if (window.localWorkbench && view.kind === "assets" && !view.studyId) return "资料与方法"
     if (reading && view.kind === "timeline") return "发展脉络"
     if (assets && view.kind === "assets" && view.studyId) {
       const node = research.nodes.get(view.studyId)
@@ -887,6 +889,12 @@ function DirectoryWorkspace(
   function open(view: View, from = home(), reuse = false) {
     if (view.kind === "assets" && !assets) return
     if (view.kind === "papers" && !assets?.Papers) return
+    if (window.localWorkbench && view.kind === "chat") {
+      const existing = find(view)
+      if (existing) return select(owner(layout.root, existing.id)!, existing)
+      const group = all.find((g) => g.tabs.some((t) => t.view.kind === "chat"))
+      if (group) return add(tab(view), group)
+    }
     const slot = current(from)
     if (!reuse && slot?.view.kind === "blank") return replace(slot, view)
     const existing = find(view)
@@ -908,6 +916,12 @@ function DirectoryWorkspace(
     if (slot.view.kind === "blank") return replace(slot, view)
     const candidates = [from, ...all.filter((g) => g !== from)]
     const available = candidates.filter((g) => !current(g)?.pinned)
+    if (window.localWorkbench && view.kind === "papers") {
+      const area = available.find((g) =>
+        g.tabs.some((t) => ["tree", "read", "papers"].includes(t.view.kind)),
+      )
+      return add(tab(view), area ?? available[0] ?? from)
+    }
     if (desk && reading && ["read", "source", "papers", "assets", "file"].includes(view.kind)) {
       const area = readerGroup(from)
       if (area)
@@ -1712,6 +1726,14 @@ function DirectoryWorkspace(
   const [minWidth, minHeight] = minimum(visible)
   const waiting = doc.loading
   const Header = window.researchHeader
+  useEffect(() => {
+    const api = window.localWorkbench
+    if (!waiting && api?.created && data.nodes.some((n) => n.id === api.created)) {
+      const nodeId = api.created
+      api.created = undefined
+      open({ kind: "read", nodeId })
+    }
+  }, [data, waiting])
   return (
     <div className="aw-shell" data-aw-theme={theme} ref={shell} inert={leaving}>
       {library && (
@@ -1768,6 +1790,8 @@ function DirectoryWorkspace(
         </button>
         {Header ? (
           <Header
+            browse={(kind) => open({ kind })}
+            flush={() => doc.flush()}
             find={() => findObject()}
             restore={doc.entry}
             back={doc.previous ? doc.resume : undefined}
@@ -1934,7 +1958,13 @@ function DirectoryWorkspace(
           {theme === "night" ? <Sun size={16} /> : <Moon size={16} />}
         </button>
         <button className="aw-exit" disabled={doc.reading} onClick={() => void go(props.close)}>
-          {reading ? (reading.live?.project ? "关闭窗口" : "关闭试读") : "返回工作台"}
+          {window.localWorkbench
+            ? "关闭工作台"
+            : reading
+              ? reading.live?.project
+                ? "关闭窗口"
+                : "关闭试读"
+              : "返回工作台"}
         </button>
       </div>
       <div className="aw-workspace">

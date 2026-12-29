@@ -251,6 +251,14 @@ export class Library {
       const values = fields[key].map((t) => t.trim()).filter(Boolean)
       item[key] = key === "tags" ? [...new Set(values)] : values
     }
+    if (Object.hasOwn(fields, "projectIds")) {
+      ensure(
+        Array.isArray(fields.projectIds) &&
+          fields.projectIds.every((id) => /^p-[a-f0-9]{32}$/.test(id)),
+        "项目标识无效",
+      )
+      item.projectIds = [...new Set(fields.projectIds)]
+    }
     ensure(item.title?.trim(), "请填写文献题名")
     if (a.confirm === true) item.status = item.files.length ? "ready" : "metadata"
     item.revision = (item.revision ?? 0) + 1

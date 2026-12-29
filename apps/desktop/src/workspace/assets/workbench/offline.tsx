@@ -141,7 +141,8 @@ export function OfflineTrial({
     // Reuse a known profile in place. Do not duplicate its boards on every refresh.
     const pointer = "wb:profile:1:" + data.id
     const matches = (prefix: string) =>
-      prefix.startsWith("wb:asset-trial:1:project-") &&
+      (prefix.startsWith("wb:asset-trial:1:project-") ||
+        (!!window.localWorkbench && prefix.startsWith("wb:asset-trial:1:desktop-"))) &&
       prefix.includes(":" + data.id + ":") &&
       prefix.endsWith(":")
     const saved = localStorage.getItem(pointer)

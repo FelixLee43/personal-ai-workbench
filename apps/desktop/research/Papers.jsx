@@ -46,7 +46,15 @@ function FilterBar({ grouped, data, filter, view }) {
         ...grouped.types.map(([value, n]) => [value, labelType(value) + " · " + n]),
       ],
     ],
-    ["project", "文献用途范围", [["", "全部历史项目"], ...data.projects.map((s) => [s, s])]],
+    [
+      "project",
+      "文献用途范围",
+      [
+        ["", "全部项目"],
+        ...data.localProjects.map((p) => [p.id, p.title]),
+        ...data.projects.map((s) => [s, s]),
+      ],
+    ],
   ]
   return (
     <div className="wp-filters">
@@ -348,7 +356,7 @@ export function paperPanel(index, catalog, request, reference, ImportPdf) {
       [collection && (grouped.folders.get(collection)?.name || "合集已变化"), { collection: "" }],
       [scope !== "all" && scopes.find(([id]) => id === scope)?.[1], { scope: "all" }],
       [type && labelType(type), { type: "" }],
-      [project, { project: "" }],
+      [data.localProjects.find((p) => p.id === project)?.title ?? project, { project: "" }],
       [tag, { tag: "" }],
     ].filter(([title]) => title)
     if (reading) {
@@ -519,14 +527,30 @@ export function paperPanel(index, catalog, request, reference, ImportPdf) {
                 change({ scroll: el.scrollTop })
             }}
           >
-            <Results
-              {...{ rows, data, portRef, reset }}
-              selected={row?.id}
-              file={file}
-              recent={scope === "reading"}
-              onSelect={select}
-              onRead={activate}
-            />
+            {!works && !data.papers.length && ImportPdf ? (
+              <div className="wp-first">
+                <strong>添加第一份文献</strong>
+                <p>选择一份或多份 PDF，工作台会保留原文件并跳过重复内容。</p>
+                <button
+                  className="wp-open"
+                  onClick={() =>
+                    root.current?.querySelector('input[aria-label="选择本地 PDF"]')?.click()
+                  }
+                >
+                  选择 PDF 文件
+                </button>
+                <p>导入后，在「核对题录」中补充作者、标签和关联项目。</p>
+              </div>
+            ) : (
+              <Results
+                {...{ rows, data, portRef, reset }}
+                selected={row?.id}
+                file={file}
+                recent={scope === "reading"}
+                onSelect={select}
+                onRead={activate}
+              />
+            )}
           </div>
           {row && (
             <Detail
@@ -540,7 +564,12 @@ export function paperPanel(index, catalog, request, reference, ImportPdf) {
         </div>
         {editor &&
           (editor.op === "metadata" ? (
-            <Metadata item={editor.item} store={store} close={() => edit(null)} />
+            <Metadata
+              projects={data.localProjects}
+              item={editor.item}
+              store={store}
+              close={() => edit(null)}
+            />
           ) : (
             <CollectionEditor {...{ grouped, store, view, editor }} close={() => edit(null)} />
           ))}

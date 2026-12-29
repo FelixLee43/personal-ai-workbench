@@ -7,7 +7,13 @@ export type Delivery = { token: string; tab?: Tab; clip?: Clip; point?: Landing;
 type Draft = { role: string; clips: Clip[]; text: string; revision: number }
 declare global {
   interface Window {
+    localWorkbench?: {
+      request: (op: Record<string, unknown>) => Promise<any>
+      created?: string
+    }
     researchHeader?: import("react").ComponentType<{
+      browse: (kind: "assets" | "papers" | "tree") => void
+      flush: () => Promise<boolean>
       find: () => void
       closed: boolean
       reopen: () => void

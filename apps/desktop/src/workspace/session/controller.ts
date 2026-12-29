@@ -350,17 +350,45 @@ class Sessions {
       })
       return
     }
+    const local =
+      id === "local-codex" && typeof window !== "undefined" ? window.localWorkbench : undefined
+    if (id === "local-codex" && !local) return
     const reply: Clip = {
       kind: "message",
-      sourceId: "mock-" + crypto.randomUUID(),
+      sourceId: (local ? "codex-" : "mock-") + crypto.randomUUID(),
       projectId: role.projectId,
       roleId: id,
       title: role.name + "的回复",
       text: "",
-      source: role.name + " ／ 模拟第 " + (chat.turns.length + 1) + " 轮",
+      source: role.name + (local ? " ／ 第 " : " ／ 模拟第 ") + (chat.turns.length + 1) + " 轮",
       version: this.data.version,
       questionId: chat.clips.find((c) => c.projectId === role.projectId && c.questionId)
         ?.questionId,
+    }
+    if (local) {
+      const previous = chat.turns
+        .filter((t) => t.reply.text && !t.reply.text.startsWith("发送失败"))
+        .slice(-3)
+        .map((t) => "用户：" + t.input + "\n助手：" + t.reply.text)
+        .join("\n")
+        .slice(-8500)
+      const prompt = previous ? "对话记录\n" + previous + "\n\n本次问题\n" + input : input
+      chat.turns.push({ input, reply })
+      Object.assign(chat, empty(), { busy: true })
+      this.changed()
+      void local
+        .request({ kind: "codex_send", input: prompt })
+        .then((value) => {
+          reply.text = value.answer
+        })
+        .catch((error) => {
+          reply.text = "发送失败 · " + error.message
+        })
+        .finally(() => {
+          chat.busy = false
+          this.changed()
+        })
+      return
     }
     const chunks = Array.from(answer(chat.clips))
     chat.turns.push({ input, reply })

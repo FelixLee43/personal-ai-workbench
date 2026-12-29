@@ -1,6 +1,6 @@
-# 把科研工作台用在自己的项目上
+# 个人工作台
 
-## 在这个 fork 中启动本机试读
+## 在这个 fork 中启动本机工作台
 
 使用 Node.js 24 和 npm，在仓库根目录执行以下命令。前两条安装命令只需在首次使用或锁文件更新后运行。
 
@@ -10,11 +10,15 @@ npm --prefix apps/desktop/research/pdf ci
 node apps/desktop/research/preview.mjs
 ```
 
-打开 [本机试读](http://127.0.0.1:5173/)，点击研究列表中的「问题甲」。在正文段落旁点「＋」写批注，通过「本篇相关资产」打开 A0016 的技术正文。按 Ctrl+C 停止服务。
+打开 [个人工作台](http://127.0.0.1:5173/)。按 Ctrl+B 切换侧栏，在启动终端按 Ctrl+C 停止服务。
 
-试读沿用原工作台界面，使用[虚构数据](apps/desktop/research/sample/)和[本地适配器](apps/desktop/research/adapters/)。它只读取示例目录，不使用 `RESEARCH_HOME`，不连接 Codex、个人文献库或桌面宿主。对话为模拟。批注和面板按资料版本保存在当前浏览器，切换端口、浏览器或示例版本后不会自动迁移。请勿将个人资料放入公开的示例目录。
+- **项目**。点右上「新建项目」，填写名称、类型和项目说明。可选择上级项目，保存后直接打开。项目文件位于 `.local/personal/项目`。编辑源文件时保留文件名和 study 声明，刷新页面重新加载。页面里的草稿编辑只用于预览。
+- **资产 → 文献库**。点「导入 PDF」可多选，单份上限为 256 MiB。原件保留在原处，副本、题录、合集和 PDF 批注位于 `.local/personal/资产/文献库`。按文件内容查重。在「核对题录」中添加标签、关联项目。双击题录阅读，点「管理合集」归类。翻译与引文查询会在确认后把选段、题名、DOI 或 ISSN 交给相应在线服务。
+- **对话**。默认使用本地模拟。选择「Codex · 临时对话」并点击「发送到 Codex」才会调用已登录的本机 Codex CLI，以只读临时模式发送当前问题、附入文字与最近三轮对话的节选。支持 Windows 的 codex.exe，可用 `WORKBENCH_CODEX_EXE` 指定路径。若没有环境代理，工作台会尝试沿用 Windows 已启用的本机回环代理。刷新后清空对话与草稿。
 
-在另一个终端执行 `node apps/desktop/research/preview.test.mjs`，可使用本机 Edge 的独立测试会话验证阅读、批注、便笺、搜索和恢复。执行 `npm --prefix apps/desktop run build` 可检查类型并生成试读静态文件。原 Windows 安装流程仍需单独的宿主和正式资料适配。
+本机服务只监听 127.0.0.1，适合个人电脑使用。请备份整个 `.local/personal`。面板、布局、正文批注和最近阅读位置另存于当前浏览器的本地存储。工作台保留了[虚构示例](apps/desktop/research/sample/)，请勿将私人资料放入公开示例目录。
+
+执行 `node apps/desktop/research/local.test.mjs` 可在独立测试目录和 Edge 会话中验证项目与文献管理。只有显式设置 `WB_TEST_CODEX=1` 时才会调用真实 Codex 发送一次固定测试消息。启动服务后执行 `node apps/desktop/research/preview.test.mjs` 可验证阅读与便笺恢复。执行 `npm --prefix apps/desktop run build` 生成仅含示例的静态试读页面。原 Windows 安装流程仍需单独的宿主和正式资料适配。
 
 ## 上游项目说明
 
